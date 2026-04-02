@@ -3,10 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <title>FGP Call Center</title>
+    <style>
+      body {
+        min-width: 200px;
+        font-family: sans-serif;
+        padding: 10px;
+      }
+      label {
+        display: block;
+        margin-top: 8px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 4px;
+        margin-top: 2px;
+      }
+      button {
+        margin-top: 8px;
+      }
+    </style>
   </head>
-  <body style="min-width: 200px; font-family: sans-serif">
+  <body>
     <h3>Width <span id="value">50</span> px</h3>
-
     <input type="range" id="widthRange" min="50" max="500" value="50" />
 
     <hr />
@@ -14,6 +33,17 @@
     <button id="copyBtn">📋 Copy data</button>
     <button id="pipBtn">📺 Open PiP</button>
 
-    <script src="popup.js"></script>
+    <hr />
+
+    <h4>Guardar Usuario / Contraseña</h4>
+    <label for="userInput">Usuario</label>
+    <input type="text" id="userInput" placeholder="Usuario" />
+
+    <label for="passInput">Password</label>
+    <input type="password" id="passInput" placeholder="Contraseña" />
+
+    <button id="saveUserPassBtn">💾 Guardar</button>
+
+    <script src="default_popup.js"></script>
   </body>
 </html>

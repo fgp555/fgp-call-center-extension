@@ -1,7 +1,7 @@
-"matches": ["https://10.189.8.188:28090/*"],
-"matches": ["https://10.189.8.188:28090/*", "http://127.0.0.1:5500/*", "file:///*"],
-
 "matches": ["<all_urls>"],
+"matches": ["https://10.189.8.188:28090/*"],
+"matches": ["https://10.189.8.188:28090/*", "http://127.0.0.1:5500/*"],
+"matches": ["https://10.189.8.188:28090/*", "http://127.0.0.1:5500/*", "file:///*"],
 
 ### 1️⃣ Cambiar el contenido del <div> directamente
 
