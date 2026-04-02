@@ -23,7 +23,7 @@
 
   "content_scripts": [
     {
-      "matches": ["https://10.189.8.188:28090/*", "http://127.0.0.1:5500/*", "file:///*"],
+      "matches": ["<all_urls>"],
       "css": ["styles.css"],
       "js": ["content.js"]
     }

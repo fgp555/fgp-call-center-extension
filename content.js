@@ -19,7 +19,7 @@ const applyWidth = () => {
   if (!panel) return;
 
   // Debug border (visual feedback)
-  panel.style.border = "3px solid red";
+  panel.style.border = "3px solid #b0f3";
 
   // Force width with !important to override site styles
   panel.style.setProperty("width", currentWidth + "px", "important");
@@ -56,17 +56,12 @@ function getCallData() {
   const rows = [...document.querySelectorAll(".custinfo-content")];
 
   return {
-    // number: get(".user-info-name"),
-    number: get("[data-v-19f91420].user-info-name"),
-
     status: get(".sign-icon-status"),
-
-    caseId: get(".aicc-user-info-verify .user-info"),
-
+    NS_ID: get(".aicc-user-info-verify .user-info"),
+    lineNumber: get(".user-info-name"),
     clientName:
       document.querySelectorAll(".custinfo-content .msg-item")[2]?.querySelector(".item-content")?.textContent.trim() ||
       "--",
-
     DocumentId: get(".custinfo-content .msg-item .doc-number"),
   };
 }
@@ -78,8 +73,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const text = `
 Estado: ${data.status}
 
-NS: ${data.caseId}
-Linea: ${data.number}
+NS: ${data.NS_ID}
+Linea: ${data.lineNumber}
 Cliente: ${data.clientName}
 DNI: ${data.DocumentId}
 
@@ -218,10 +213,12 @@ async function openPiP() {
         <div id="copyAllBtn" title="Copiar todo">📋</div>
         <span>📊 Estado: <span id="statusText" style="font-weight: normal;">${data.status}</span></span>
       </div>
-      <div class="copy" data-text="${data.caseId}" title="Click para copiar">🧾 NS: <span style="font-weight: normal;">${data.caseId}</span></div>
-      <div class="copy" data-text="${data.number}" title="Click para copiar">📞 Linea: <span style="font-weight: normal;">${data.number}</span></div>
+      <div class="copy" data-text="${data.NS_ID}" title="Click para copiar">🧾 NS: <span style="font-weight: normal;">${data.NS_ID}</span></div>
+      <div class="copy" data-text="${data.lineNumber}" title="Click para copiar">📞 Linea: <span style="font-weight: normal;">${data.lineNumber}</span></div>
       <div class="copy" data-text="${data.clientName}" title="Click para copiar">👤 Cliente: <span style="font-weight: normal;">${data.clientName}</span></div>
       <div class="copy" data-text="${data.DocumentId}" title="Click para copiar">🆔 DNI: <span style="font-weight: normal;">${data.DocumentId}</span></div>
+      <div class="copy" data-text="user_from_storage" title="Click para copiar"><span style="font-weight: normal;">user_from_storage</span></div>
+      <div class="copy" data-text="password_of_storage" title="Click para copiar"><span style="font-weight: normal;">password_of_storage</span></div>
     </div>
 
     <!-- Toast único -->
@@ -269,8 +266,8 @@ async function openPiP() {
     const allBtn = e.target.closest("#copyAllBtn");
     if (allBtn) {
       const textAll = `
-NS: ${data.caseId}
-Linea: ${data.number}
+NS: ${data.NS_ID}
+Linea: ${data.lineNumber}
 Cliente: ${data.clientName}
 DNI: ${data.DocumentId}
       `.trim();
@@ -313,6 +310,21 @@ function observeUserChange() {
 
       lastNumber = newNumber;
       updatePiP();
+
+      // 🔹 Animación / efecto cuando cambia el número
+      const statusEl = document.querySelector(".sign-icon-status");
+      if (statusEl) {
+        // Cambiar temporalmente a "Disponible" y color verde
+        statusEl.textContent = "Disponible";
+        const pointEl = document.getElementById("statusPoint");
+        if (pointEl) pointEl.style.background = "rgb(59, 212, 88)";
+
+        // Animación de vibración
+        statusEl.style.transition = "transform 0.1s";
+        statusEl.style.transform = "translateX(-5px)";
+        setTimeout(() => (statusEl.style.transform = "translateX(5px)"), 100);
+        setTimeout(() => (statusEl.style.transform = "translateX(0)"), 200);
+      }
     }
   });
 
@@ -331,28 +343,32 @@ function updatePiP() {
   const el = pipWindow.document.getElementById("pipContent");
   if (!el) return;
 
+  // Actualiza el contenido
   el.innerHTML = `
     <div id="statusRow">
       <div id="copyAllBtn" title="Copiar todo">📋</div>
       <span>📊 Estado: <span id="statusText" style="font-weight: normal;">${data.status}</span></span>
     </div>
 
-    <div class="copy" data-text="${data.caseId}" title="Click para copiar">🧾 NS: <span style="font-weight: normal;">${data.caseId}</span></div>
-    <div class="copy" data-text="${data.number}" title="Click para copiar">📞 Linea: <span style="font-weight: normal;">${data.number}</span></div>
+    <div class="copy" data-text="${data.NS_ID}" title="Click para copiar">🧾 NS: <span style="font-weight: normal;">${data.NS_ID}</span></div>
+    <div class="copy" data-text="${data.lineNumber}" title="Click para copiar">📞 Linea: <span style="font-weight: normal;">${data.lineNumber}</span></div>
     <div class="copy" data-text="${data.clientName}" title="Click para copiar">👤 Cliente: <span style="font-weight: normal;">${data.clientName}</span></div>
     <div class="copy" data-text="${data.DocumentId}" title="Click para copiar">🆔 DNI: <span style="font-weight: normal;">${data.DocumentId}</span></div>
   `;
 
-  // Color del estado según valor
   const statusRow = pipWindow.document.getElementById("statusRow");
   const statusText = pipWindow.document.getElementById("statusText");
-  if (data.status.toLowerCase() === "disponible") {
-    statusRow.style.background = "#16a34a";
-    statusText.style.color = "#fff";
-  } else {
-    statusRow.style.background = "#1e293b";
-    statusText.style.color = "#e2e8f0";
-  }
+
+  // Forzar que siempre sea Disponible al cambiar número
+  statusText.textContent = "Disponible";
+  statusRow.style.background = "#16a34a";
+  statusText.style.color = "#fff";
+
+  // 🔹 Animación de vibración
+  statusRow.style.transition = "transform 0.05s";
+  statusRow.style.transform = "translateX(-5px)";
+  setTimeout(() => (statusRow.style.transform = "translateX(5px)"), 50);
+  setTimeout(() => (statusRow.style.transform = "translateX(0)"), 100);
 }
 
 // Iniciar observer
