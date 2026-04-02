@@ -53,21 +53,21 @@ applyWidth();
 function getCallData() {
   const get = (sel) => document.querySelector(sel)?.textContent?.trim() || "--";
 
-  const rows = [...document.querySelectorAll(".row")];
+  const rows = [...document.querySelectorAll(".custinfo-content")];
 
   return {
-    number: get(".user-info-name"),
+    // number: get(".user-info-name"),
+    number: get("[data-v-19f91420].user-info-name"),
+
     status: get(".sign-icon-status"),
 
-    caseId: get(".card .title"), // 👉 #1774551627-395029
+    caseId: get(".aicc-user-info-verify .user-info"),
 
-    clientName: rows.find((r) => r.textContent.includes("Nombre"))?.lastElementChild?.textContent.trim() || "--",
+    clientName:
+      document.querySelectorAll(".custinfo-content .msg-item")[2]?.querySelector(".item-content")?.textContent.trim() ||
+      "--",
 
-    clientId: rows.find((r) => r.textContent.includes("ID"))?.lastElementChild?.textContent.trim() || "--",
-
-    clientType: rows.find((r) => r.textContent.includes("Tipo"))?.lastElementChild?.textContent.trim() || "--",
-
-    stats: [...document.querySelectorAll(".information_style")].map((el) => el.textContent.trim()),
+    DocumentId: get(".custinfo-content .msg-item .doc-number"),
   };
 }
 
@@ -76,18 +76,13 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const data = getCallData();
 
     const text = `
-📞 Número: ${data.number}
-📊 Estado: ${data.status}
+Estado: ${data.status}
 
-🧾 Caso: ${data.caseId}
+NS: ${data.caseId}
+Linea: ${data.number}
+Cliente: ${data.clientName}
+DNI: ${data.DocumentId}
 
-👤 Cliente: ${data.clientName}
-🆔 ID: ${data.clientId}
-📦 Tipo: ${data.clientType}
-
-📈 Llamadas activas: ${data.stats[0]}
-⏱ Duración promedio: ${data.stats[1]}
-⏳ En espera: ${data.stats[2]}
 `.trim();
 
     sendResponse({ text }); // <-- esto es clave
@@ -148,117 +143,115 @@ async function openPiP() {
   });
 
   const doc = pipWindow.document;
-
   doc.body.style.margin = "0";
   doc.body.style.background = "#0f172a";
   doc.body.style.fontFamily = "Arial";
 
-  // ✅ función dentro del PiP con preview
+  // Insertar estilos globales para PiP
+  const style = doc.createElement("style");
+  style.textContent = `
+    #pipContent {
+      padding: 12px;
+      color: #e2e8f0;
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .copy {
+      cursor: pointer;
+      padding: 6px 8px;
+      background: #1e293b;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+    }
+
+    .copy:hover {
+      background: #334155;
+    }
+
+    #copyToast {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #22c55e;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+  `;
+  doc.head.appendChild(style);
+
+  // Contenido PiP solo con los 5 campos
+  // Contenido PiP solo con los 5 campos
+  doc.body.innerHTML = `
+  <div id="pipContent">
+    <div class="copy" id="statusItem" data-text="${data.status}" title="Click para copiar">
+      📊 Estado: <span style="font-weight: normal;">${data.status}</span>
+    </div>
+    <div class="copy" data-text="${data.caseId}" title="Click para copiar">🧾 NS: <span style="font-weight: normal;">${data.caseId}</span></div>
+    <div class="copy" data-text="${data.number}" title="Click para copiar">📞 Linea: <span style="font-weight: normal;">${data.number}</span></div>
+    <div class="copy" data-text="${data.clientName}" title="Click para copiar">👤 Cliente: <span style="font-weight: normal;">${data.clientName}</span></div>
+    <div class="copy" data-text="${data.DocumentId}" title="Click para copiar">🆔 DNI: <span style="font-weight: normal;">${data.DocumentId}</span></div>
+  </div>
+
+  <!-- Toast único -->
+  <div id="copyToast"></div>
+`;
+
+  // Cambiar color de fondo del estado según valor
+  const statusItem = doc.getElementById("statusItem");
+  if (data.status.toLowerCase() === "disponible") {
+    statusItem.style.background = "#16a34a"; // verde
+    statusItem.style.color = "#fff";
+  } else {
+    statusItem.style.background = "#1e293b"; // azul predeterminado
+    statusItem.style.color = "#e2e8f0";
+  }
+
+  const toast = doc.getElementById("copyToast");
+
+  // Función de copiar dentro del PiP
   pipWindow.copyToClipboard = (text) => {
-    // Crear textarea temporal para copiar
-    const ta = pipWindow.document.createElement("textarea");
+    const ta = doc.createElement("textarea");
     ta.value = text;
-    pipWindow.document.body.appendChild(ta);
+    doc.body.appendChild(ta);
     ta.select();
 
     try {
-      const successful = pipWindow.document.execCommand("copy");
+      const successful = doc.execCommand("copy");
       if (successful) {
-        console.log("📋 Copiado desde PiP:", text); // feedback en consola
+        console.log("📋 Copiado desde PiP:", text);
+        toast.textContent = `Copiado: ${text}`;
+        toast.style.opacity = 1;
 
-        // 🔹 Toast temporal
-        const toast = pipWindow.document.createElement("div");
-        toast.textContent = "Copiado ✔";
-        toast.style.position = "fixed";
-        toast.style.bottom = "10px";
-        toast.style.right = "10px";
-        toast.style.background = "#22c55e";
-        toast.style.color = "white";
-        toast.style.padding = "5px 10px";
-        toast.style.borderRadius = "6px";
-        pipWindow.document.body.appendChild(toast);
-        setTimeout(() => toast.remove(), 1000);
-
-        // 🔹 Preview permanente
-        let preview = pipWindow.document.getElementById("copyPreview");
-        if (!preview) {
-          preview = pipWindow.document.createElement("div");
-          preview.id = "copyPreview";
-          preview.style.position = "fixed";
-          preview.style.top = "10px";
-          preview.style.right = "10px";
-          preview.style.background = "#1e293b";
-          preview.style.color = "white";
-          preview.style.padding = "5px 10px";
-          preview.style.borderRadius = "6px";
-          preview.style.fontSize = "12px";
-          preview.style.maxWidth = "260px";
-          preview.style.overflow = "hidden";
-          preview.style.textOverflow = "ellipsis";
-          pipWindow.document.body.appendChild(preview);
-        }
-
-        // Actualizar preview
-        preview.textContent = `Copiado: ${text}`;
+        setTimeout(() => {
+          toast.style.opacity = 0;
+        }, 1500);
       }
     } catch (err) {
       console.error("❌ No se pudo copiar:", err);
     }
 
-    // Eliminar textarea temporal
-    pipWindow.document.body.removeChild(ta);
+    doc.body.removeChild(ta);
   };
 
-  doc.body.innerHTML = `
-    <div id="pipContent" style="
-      padding: 10px;
-      color: white;
-      font-size: 12px;
-      line-height: 1.4;
-    ">
-
-      <div class="copy" data-text="${data.number}" style="font-size:16px;font-weight:bold;cursor:pointer;">
-        ${data.number}
-      </div>
-
-      <div class="copy" data-text="${data.status}" style="cursor:pointer;">
-        📊 ${data.status}
-      </div>
-
-      <hr style="border-color:#334155;">
-
-      <div class="copy" data-text="${data.caseId}" style="cursor:pointer;">
-        🧾 ${data.caseId}
-      </div>
-
-      <div class="copy" data-text="${data.clientName}" style="cursor:pointer;">
-        👤 ${data.clientName}
-      </div>
-
-      <hr style="border-color:#334155;">
-
-      <div class="copy" data-text="${data.stats[0]}" style="cursor:pointer;">
-        📞 ${data.stats[0]}
-      </div>
-
-      <div class="copy" data-text="${data.stats[1]}" style="cursor:pointer;">
-        ⏱ ${data.stats[1]}
-      </div>
-
-      <div class="copy" data-text="${data.stats[2]}" style="cursor:pointer;">
-        ⏳ ${data.stats[2]}
-      </div>
-
-    </div>
-  `;
-
-  // ✅ EVENT DELEGATION (clave)
+  // Delegación de click para copiar
   doc.body.addEventListener("click", (e) => {
     const el = e.target.closest(".copy");
     if (!el) return;
-
-    const text = el.dataset.text;
-    pipWindow.copyToClipboard(text); // ahora usa execCommand
+    pipWindow.copyToClipboard(el.dataset.text);
   });
 }
 
