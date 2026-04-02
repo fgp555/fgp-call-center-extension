@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>Demo Workbench Call center</title>
-
+    <link rel="icon" href="https://note.frankgp.com/favicon.ico" sizes="256x256" />
     <style>
       body {
         margin: 0;
@@ -224,6 +224,33 @@
 
       document.addEventListener("click", () => {
         dropdown.style.display = "none";
+      });
+    </script>
+
+    <!-- Botón de simulación -->
+    <div style="position: fixed; bottom: 20px; left: 20px; z-index: 999">
+      <button
+        id="simulateChange"
+        style="padding: 8px 12px; border-radius: 6px; border: none; background: #3b82f6; color: white; cursor: pointer"
+      >
+        Cambiar Número
+      </button>
+    </div>
+
+    <script>
+      const simulateBtn = document.getElementById("simulateChange");
+      const userInfo = document.querySelector(".user-info-name");
+
+      simulateBtn.addEventListener("click", () => {
+        // Generar un número aleatorio para simular cambio
+        const randomNumber = "9" + Math.floor(100000000 + Math.random() * 900000000);
+        userInfo.textContent = randomNumber;
+
+        // Disparar manualmente el MutationObserver si lo tienes
+        const event = new Event("change", { bubbles: true });
+        userInfo.dispatchEvent(event);
+
+        console.log("🔄 Número simulado cambiado a:", randomNumber);
       });
     </script>
   </body>

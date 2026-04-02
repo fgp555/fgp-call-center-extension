@@ -90,7 +90,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 ⏳ En espera: ${data.stats[2]}
 `.trim();
 
-    sendResponse({ text });
+    sendResponse({ text }); // <-- esto es clave
+    return true; // <-- mantiene el canal abierto para respuesta asíncrona
   }
 });
 
@@ -99,9 +100,29 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 // ==============================
 
 function copyToClipboard(text) {
-  navigator.clipboard.writeText(text).then(() => {
-    console.log("📋 Copied:", text);
-  });
+  if (document.hasFocus()) {
+    navigator.clipboard
+      .writeText(text)
+      .then(() => {
+        console.log("📋 Copiado:", text);
+      })
+      .catch((err) => {
+        console.warn("❌ Clipboard API falló, usando fallback", err);
+        fallbackCopy(text);
+      });
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = pipWindow.document.createElement("textarea");
+  ta.value = text;
+  pipWindow.document.body.appendChild(ta);
+  ta.select();
+  pipWindow.document.execCommand("copy");
+  pipWindow.document.body.removeChild(ta);
+  console.log("📋 Copiado con fallback:", text);
 }
 
 function item(text, style = "") {
@@ -132,6 +153,62 @@ async function openPiP() {
   doc.body.style.background = "#0f172a";
   doc.body.style.fontFamily = "Arial";
 
+  // ✅ función dentro del PiP con preview
+  pipWindow.copyToClipboard = (text) => {
+    // Crear textarea temporal para copiar
+    const ta = pipWindow.document.createElement("textarea");
+    ta.value = text;
+    pipWindow.document.body.appendChild(ta);
+    ta.select();
+
+    try {
+      const successful = pipWindow.document.execCommand("copy");
+      if (successful) {
+        console.log("📋 Copiado desde PiP:", text); // feedback en consola
+
+        // 🔹 Toast temporal
+        const toast = pipWindow.document.createElement("div");
+        toast.textContent = "Copiado ✔";
+        toast.style.position = "fixed";
+        toast.style.bottom = "10px";
+        toast.style.right = "10px";
+        toast.style.background = "#22c55e";
+        toast.style.color = "white";
+        toast.style.padding = "5px 10px";
+        toast.style.borderRadius = "6px";
+        pipWindow.document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 1000);
+
+        // 🔹 Preview permanente
+        let preview = pipWindow.document.getElementById("copyPreview");
+        if (!preview) {
+          preview = pipWindow.document.createElement("div");
+          preview.id = "copyPreview";
+          preview.style.position = "fixed";
+          preview.style.top = "10px";
+          preview.style.right = "10px";
+          preview.style.background = "#1e293b";
+          preview.style.color = "white";
+          preview.style.padding = "5px 10px";
+          preview.style.borderRadius = "6px";
+          preview.style.fontSize = "12px";
+          preview.style.maxWidth = "260px";
+          preview.style.overflow = "hidden";
+          preview.style.textOverflow = "ellipsis";
+          pipWindow.document.body.appendChild(preview);
+        }
+
+        // Actualizar preview
+        preview.textContent = `Copiado: ${text}`;
+      }
+    } catch (err) {
+      console.error("❌ No se pudo copiar:", err);
+    }
+
+    // Eliminar textarea temporal
+    pipWindow.document.body.removeChild(ta);
+  };
+
   doc.body.innerHTML = `
     <div id="pipContent" style="
       padding: 10px;
@@ -139,24 +216,50 @@ async function openPiP() {
       font-size: 12px;
       line-height: 1.4;
     ">
-      <div style="font-size:16px;font-weight:bold;">
+
+      <div class="copy" data-text="${data.number}" style="font-size:16px;font-weight:bold;cursor:pointer;">
         ${data.number}
       </div>
 
-      <div>📊 ${data.status}</div>
+      <div class="copy" data-text="${data.status}" style="cursor:pointer;">
+        📊 ${data.status}
+      </div>
 
       <hr style="border-color:#334155;">
 
-      <div>🧾 ${data.caseId}</div>
-      <div>👤 ${data.clientName}</div>
+      <div class="copy" data-text="${data.caseId}" style="cursor:pointer;">
+        🧾 ${data.caseId}
+      </div>
+
+      <div class="copy" data-text="${data.clientName}" style="cursor:pointer;">
+        👤 ${data.clientName}
+      </div>
 
       <hr style="border-color:#334155;">
 
-      <div>📞 ${data.stats[0]}</div>
-      <div>⏱ ${data.stats[1]}</div>
-      <div>⏳ ${data.stats[2]}</div>
+      <div class="copy" data-text="${data.stats[0]}" style="cursor:pointer;">
+        📞 ${data.stats[0]}
+      </div>
+
+      <div class="copy" data-text="${data.stats[1]}" style="cursor:pointer;">
+        ⏱ ${data.stats[1]}
+      </div>
+
+      <div class="copy" data-text="${data.stats[2]}" style="cursor:pointer;">
+        ⏳ ${data.stats[2]}
+      </div>
+
     </div>
   `;
+
+  // ✅ EVENT DELEGATION (clave)
+  doc.body.addEventListener("click", (e) => {
+    const el = e.target.closest(".copy");
+    if (!el) return;
+
+    const text = el.dataset.text;
+    pipWindow.copyToClipboard(text); // ahora usa execCommand
+  });
 }
 
 // Listen for PiP trigger from popup

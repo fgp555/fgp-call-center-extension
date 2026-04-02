@@ -7,23 +7,23 @@
   "permissions": ["storage", "tabs"],
 
   "icons": {
-    "16": "./icons/icon16.png",
-    "32": "./icons/icon32.png",
-    "48": "./icons/icon48.png",
-    "128": "./icons/icon128.png"
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
 
   "action": {
     "default_popup": "default_popup.html",
     "default_icon": {
-      "16": "./icons/icon16.png",
-      "32": "./icons/icon32.png"
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
     }
   },
 
   "content_scripts": [
     {
-      "matches": ["https://10.189.8.188:28090/*", "http://127.0.0.1:*/*", "file:///*"],
+      "matches": ["https://10.189.8.188:28090/*", "http://127.0.0.1:5500/*", "file:///*"],
       "css": ["styles.css"],
       "js": ["content.js"]
     }
