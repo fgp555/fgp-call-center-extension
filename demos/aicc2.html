@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Demo Workbench Call Center - PiP</title>
+    <link rel="icon" href="https://note.frankgp.com/favicon.ico" sizes="256x256" />
+    <style>
+      body {
+        margin: 0;
+        background: #0f172a;
+        font-family: Arial, sans-serif;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 40px;
+      }
+
+      .page-left {
+        width: 540px;
+        background: #1e293b;
+        border-radius: 12px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      .page-left-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid #334155;
+      }
+
+      .user-info-name {
+        font-weight: bold;
+        font-size: 16px;
+      }
+
+      .page-left-content {
+        padding: 15px;
+        flex: 1;
+      }
+
+      .card {
+        background: #0f172a;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+
+      .title {
+        font-weight: bold;
+        margin-bottom: 10px;
+      }
+
+      .row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+
+      button {
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+        background: #3b82f6;
+        color: white;
+      }
+
+      button:hover {
+        background: #1e40af;
+      }
+
+      #pipBtn,
+      #changeNumberBtn {
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-left">
+      <div class="page-left-top">
+        <div class="user-info-name" id="pageNumber">931861869</div>
+        <div class="user-info-name" id="pageClientName">WILLMER MAXIMO UTRILLA GONZALES</div>
+        <div class="sign-tenant-status">
+          <div class="point" id="statusPoint" style="background: rgb(59, 212, 88)"></div>
+          <div id="pageStatus">Disponible</div>
+        </div>
+      </div>
+
+      <div class="page-left-content">
+        <div class="card">
+          <div class="title" id="pageCaseId">#1774551627-395029</div>
+        </div>
+        <div class="card">
+          <div class="title">Información del cliente</div>
+          <div class="row"><span>Tipo</span><span>Postpago</span></div>
+          <div class="row"><span>Nombre</span><span>WILLMER MAXIMO</span></div>
+          <div class="row"><span>ID</span><span id="pageNumber2">931861869</span></div>
+          <div class="row"><span>Facturación</span><span>28</span></div>
+        </div>
+        <button id="pipBtn">Abrir PiP</button>
+        <input
+          type="text"
+          id="newNumber"
+          placeholder="Nueva linea"
+          style="margin-top: 10px; padding: 6px; border-radius: 6px; border: none"
+        />
+        <button id="changeNumberBtn">Cambiar número</button>
+      </div>
+    </div>
+
+    <script>
+      // Datos iniciales
+      let callData = {
+        status: "Disponible",
+        caseId: "#1774551627-395029",
+        number: "931861869",
+        clientName: "WILLMER MAXIMO UTRILLA GONZALES",
+        DocumentId: "12345678",
+      };
+
+      let pipWindow;
+
+      function getCallData() {
+        return callData;
+      }
+
+      async function openPiP() {
+        if (!documentPictureInPicture) {
+          alert("Tu navegador no soporta PiP de documentos.");
+          return;
+        }
+
+        pipWindow = await documentPictureInPicture.requestWindow({ width: 280, height: 200 });
+        const doc = pipWindow.document;
+        doc.body.style.margin = "0";
+        doc.body.style.background = "#0f172a";
+        doc.body.style.fontFamily = "Arial";
+
+        const style = doc.createElement("style");
+        style.textContent = `
+      #pipContent { padding:12px; color:#e2e8f0; font-family: Arial, sans-serif; font-size:13px; display:flex; flex-direction:column; gap:6px; }
+      .copy, #copyAllBtn { cursor:pointer; padding:6px 8px; background:#1e293b; border-radius:6px; display:flex; align-items:center; gap:6px; transition: background 0.2s; }
+      .copy:hover, #copyAllBtn:hover { background:#334155; }
+      #statusRow { display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; transition: background 0.2s; }
+      #copyToast { position:fixed; bottom:10px; left:50%; transform:translateX(-50%); background:#22c55e; color:white; padding:6px 12px; border-radius:6px; font-size:12px; opacity:0; pointer-events:none; transition: opacity 0.3s; }
+    `;
+        doc.head.appendChild(style);
+
+        const data = getCallData();
+
+        doc.body.innerHTML = `
+      <div id="pipContent">
+        <div id="statusRow">
+          <div id="copyAllBtn" title="Copiar todo">📋</div>
+          <span>📊 Estado: <span id="statusText">${data.status}</span></span>
+        </div>
+        <div class="copy" data-text="${data.caseId}">🧾 NS: <span>${data.caseId}</span></div>
+        <div class="copy" data-text="${data.number}">📞 Linea: <span>${data.number}</span></div>
+        <div class="copy" data-text="${data.clientName}">👤 Cliente: <span>${data.clientName}</span></div>
+        <div class="copy" data-text="${data.DocumentId}">🆔 DNI: <span>${data.DocumentId}</span></div>
+      </div>
+      <div id="copyToast"></div>
+    `;
+
+        const statusRow = doc.getElementById("statusRow");
+        const statusText = doc.getElementById("statusText");
+        if (data.status.toLowerCase() === "disponible") {
+          statusRow.style.background = "#16a34a";
+          statusText.style.color = "#fff";
+        }
+
+        const toast = doc.getElementById("copyToast");
+
+        pipWindow.copyToClipboard = (text) => {
+          const ta = doc.createElement("textarea");
+          ta.value = text;
+          doc.body.appendChild(ta);
+          ta.select();
+          try {
+            const successful = doc.execCommand("copy");
+            if (successful) {
+              toast.textContent = `Copiado: ${text}`;
+              toast.style.opacity = 1;
+              setTimeout(() => (toast.style.opacity = 0), 1500);
+            }
+          } catch (e) {
+            console.error(e);
+          }
+          doc.body.removeChild(ta);
+        };
+
+        doc.body.addEventListener("click", (e) => {
+          const el = e.target.closest(".copy");
+          if (el) pipWindow.copyToClipboard(el.dataset.text);
+          if (e.target.closest("#copyAllBtn")) {
+            pipWindow.copyToClipboard(
+              `
+NS: ${data.caseId}
+Linea: ${data.number}
+Cliente: ${data.clientName}
+DNI: ${data.DocumentId}
+        `.trim(),
+            );
+          }
+        });
+      }
+
+      document.getElementById("pipBtn").addEventListener("click", openPiP);
+
+      document.getElementById("changeNumberBtn").addEventListener("click", () => {
+        const newNum = document.getElementById("newNumber").value.trim();
+        if (!newNum) return;
+        callData.number = newNum;
+        document.getElementById("pageNumber").textContent = newNum;
+        document.getElementById("pageNumber2").textContent = newNum;
+        if (pipWindow) openPiP();
+      });
+    </script>
+  </body>
+</html>
