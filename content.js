@@ -257,63 +257,79 @@ chrome.runtime.onMessage.addListener((msg) => {
 // 🔄 LIVE UPDATE (SPA - VUE FIX)
 // ==============================
 
-let currentTarget = null;
-let innerObserver = null;
-let lastValue = null;
+const targets = {
+  number: {
+    selector: ".user-info-name",
+    node: null,
+    observer: null,
+    last: null,
+  },
+  status: {
+    selector: ".sign-icon-status",
+    node: null,
+    observer: null,
+    last: null,
+  },
+};
 
-// 🔹 Cuando cambia el número
-function onChange(value) {
-  console.log("🔄 Cambio detectado:", value);
-  updatePiP();
-}
+function connectTarget(key, node) {
+  const t = targets[key];
 
-// 🔹 Conectar observer al nodo dinámico
-function connect(node) {
-  if (innerObserver) innerObserver.disconnect();
+  if (t.observer) t.observer.disconnect();
 
-  currentTarget = node;
-  lastValue = node.textContent.trim();
+  t.node = node;
+  t.last = node.textContent.trim();
 
-  innerObserver = new MutationObserver(() => {
+  t.observer = new MutationObserver(() => {
     const newValue = node.textContent.trim();
 
-    if (newValue !== lastValue) {
-      lastValue = newValue;
-      onChange(newValue);
+    if (newValue !== t.last) {
+      t.last = newValue;
+
+      console.log(`🔄 Cambio en ${key}:`, newValue);
+
+      updatePiP();
     }
   });
 
-  innerObserver.observe(node, {
+  t.observer.observe(node, {
     childList: true,
     subtree: true,
     characterData: true,
   });
 
-  console.log("✅ Observando nodo");
+  console.log(`✅ Observando ${key}`);
 }
 
-// 🔹 Observer principal (solo #app)
+let ticking = false;
+
 const app = document.querySelector("#app");
 
 if (app) {
   new MutationObserver(() => {
-    const node = document.querySelector(".user-info-name");
+    if (ticking) return;
+    ticking = true;
 
-    if (node && node !== currentTarget) {
-      console.log("♻️ Nodo nuevo detectado");
-      connect(node);
-    }
+    requestAnimationFrame(() => {
+      Object.keys(targets).forEach((key) => {
+        const t = targets[key];
+        const node = document.querySelector(t.selector);
 
-    applyWidth(); // mantiene el ancho en SPA
+        if (node && node !== t.node) {
+          console.log(`♻️ Nuevo nodo detectado: ${key}`);
+          connectTarget(key, node);
+        }
+      });
+
+      applyWidth();
+
+      ticking = false;
+    });
   }).observe(app, {
     childList: true,
     subtree: true,
   });
 }
-
-// 🔹 Inicial
-const initial = document.querySelector(".user-info-name");
-if (initial) connect(initial);
 
 // ==============================
 // 🔄 UPDATE PiP

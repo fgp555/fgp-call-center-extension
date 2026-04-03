@@ -1,3 +1,27 @@
+### Simular número
+
+```sh
+document.querySelector(".user-info-name").textContent = "999999999";
+```
+
+### Simular estado
+
+```sh
+document.querySelector(".sign-icon-status").textContent = "Ocupado";
+```
+
+### Simular Vue (real)
+
+```sh
+const el = document.querySelector(".sign-icon-status");
+const parent = el.parentNode;
+
+const clone = el.cloneNode(true);
+clone.textContent = "Disponible";
+
+parent.replaceChild(clone, el);
+```
+
 ### 🧪 Opción 1 — cambio simple (válido para tu observer)
 
 ```sh
