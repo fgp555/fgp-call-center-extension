@@ -66,16 +66,24 @@ copyBtn.addEventListener("click", async () => {
 pipBtn.addEventListener("click", async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
 
-  // ❌ Bloquea páginas donde no puedes inyectar
   if (!tab.url.startsWith("http")) {
-    console.warn("❌ Página no válida para content script");
+    console.warn("❌ Página no válida");
     return;
   }
 
   try {
     await chrome.tabs.sendMessage(tab.id, { type: "OPEN_PIP" });
   } catch (err) {
-    console.warn("❌ Content script no cargado", err);
+    console.warn("⚠️ Intentando inyectar content script...");
+
+    // 🔥 INYECTAR SCRIPT MANUALMENTE
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      files: ["content.js"],
+    });
+
+    // 🔁 Reintentar
+    await chrome.tabs.sendMessage(tab.id, { type: "OPEN_PIP" });
   }
 });
 
