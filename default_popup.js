@@ -65,10 +65,17 @@ copyBtn.addEventListener("click", async () => {
 // ==============================
 pipBtn.addEventListener("click", async () => {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+
+  // ❌ Bloquea páginas donde no puedes inyectar
+  if (!tab.url.startsWith("http")) {
+    console.warn("❌ Página no válida para content script");
+    return;
+  }
+
   try {
     await chrome.tabs.sendMessage(tab.id, { type: "OPEN_PIP" });
   } catch (err) {
-    console.warn("❌ Failed to open PiP");
+    console.warn("❌ Content script no cargado", err);
   }
 });
 
