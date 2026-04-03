@@ -57,7 +57,7 @@ function getCallData() {
 
   return {
     status: get(".sign-icon-status"),
-    NS_ID: get(".aicc-user-info-verify .user-info"),
+    SN_ID: get(".aicc-user-info-verify .user-info"),
     lineNumber: get(".user-info-name"),
     clientName:
       document.querySelectorAll(".custinfo-content .msg-item")[2]?.querySelector(".item-content")?.textContent.trim() ||
@@ -71,7 +71,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     const data = getCallData();
 
     const text = `
-NS: ${data.NS_ID}
+SN ${data.SN_ID}
 Linea: ${data.lineNumber}
 Cliente: ${data.clientName}
 DNI: ${data.DocumentId}
@@ -164,7 +164,7 @@ async function openPiP() {
           <div id="copyAllBtn" title="Copiar todo">📋</div>
           <span>📊 Estado: <span id="statusText" style="font-weight: normal;">${data.status}</span></span>
         </div>
-        <div class="copy" data-text="${data.NS_ID}" title="Click para copiar">🧾 NS: <span style="font-weight: normal;">${data.NS_ID}</span></div>
+        <div class="copy" data-text="${data.SN_ID}" title="Click para copiar">🧾 SN: <span style="font-weight: normal;">${data.SN_ID}</span></div>
         <div class="copy" data-text="${data.lineNumber}" title="Click para copiar">📞 Linea: <span style="font-weight: normal;">${data.lineNumber}</span></div>
         <div class="copy" data-text="${data.clientName}" title="Click para copiar">👤 Cliente: <span style="font-weight: normal;">${data.clientName}</span></div>
         <div class="copy" data-text="${data.DocumentId}" title="Click para copiar">🆔 DNI: <span style="font-weight: normal;">${data.DocumentId}</span></div>
@@ -223,7 +223,7 @@ async function openPiP() {
       const allBtn = e.target.closest("#copyAllBtn");
       if (allBtn) {
         const textAll = `
-NS: ${data.NS_ID}
+SN: ${data.SN_ID}
 Linea: ${data.lineNumber}
 Cliente: ${data.clientName}
 DNI: ${data.DocumentId}
@@ -309,7 +309,7 @@ function updatePiP() {
       <span>📊 Estado: <span id="statusText" style="font-weight: normal;">${data.status}</span></span>
     </div>
 
-    <div class="copy" data-text="${data.NS_ID}" title="Click para copiar">🧾 NS: <span style="font-weight: normal;">${data.NS_ID}</span></div>
+    <div class="copy" data-text="${data.SN_ID}" title="Click para copiar">🧾 SN: <span style="font-weight: normal;">${data.SN_ID}</span></div>
     <div class="copy" data-text="${data.lineNumber}" title="Click para copiar">📞 Linea: <span style="font-weight: normal;">${data.lineNumber}</span></div>
     <div class="copy" data-text="${data.clientName}" title="Click para copiar">👤 Cliente: <span style="font-weight: normal;">${data.clientName}</span></div>
     <div class="copy" data-text="${data.DocumentId}" title="Click para copiar">🆔 DNI: <span style="font-weight: normal;">${data.DocumentId}</span></div>

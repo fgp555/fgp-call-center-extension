@@ -1,4 +1,4 @@
-console.log("✅ load popup.js");
+console.log("✅ load default_popup.js");
 
 // ==============================
 // 🎛️ ELEMENT REFERENCES
