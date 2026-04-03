@@ -272,10 +272,24 @@ const targets = {
   },
 };
 
+// 🔹 inicializar observers al cargar
+setTimeout(() => {
+  Object.keys(targets).forEach((key) => {
+    const node = document.querySelector(targets[key].selector);
+    if (node) {
+      connectTarget(key, node);
+    }
+  });
+}, 1000);
+
 function connectTarget(key, node) {
   const t = targets[key];
 
-  if (t.observer) t.observer.disconnect();
+  // 🔹 limpiar observer anterior
+  if (t.observer) {
+    t.observer.disconnect();
+    t.observer = null;
+  }
 
   t.node = node;
   t.last = node.textContent.trim();
@@ -283,13 +297,14 @@ function connectTarget(key, node) {
   t.observer = new MutationObserver(() => {
     const newValue = node.textContent.trim();
 
-    if (newValue !== t.last) {
-      t.last = newValue;
+    // 🔹 evita ejecuciones innecesarias
+    if (!newValue || newValue === t.last) return;
 
-      console.log(`🔄 Cambio en ${key}:`, newValue);
+    t.last = newValue;
 
-      updatePiP();
-    }
+    console.log(`🔄 Cambio en ${key}:`, newValue);
+
+    updatePiP();
   });
 
   t.observer.observe(node, {
