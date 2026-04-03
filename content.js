@@ -63,6 +63,69 @@ DNI: ${data.DocumentId}
   }
 });
 
+function setupCopyHandlers(doc, data, user, pass) {
+  const toast = doc.createElement("div");
+
+  toast.style.position = "fixed";
+  toast.style.bottom = "10px";
+  toast.style.left = "50%";
+  toast.style.transform = "translateX(-50%)";
+  toast.style.background = "#22c55e";
+  toast.style.color = "#fff";
+  toast.style.padding = "6px 10px";
+  toast.style.borderRadius = "6px";
+  toast.style.fontSize = "12px";
+  toast.style.opacity = "0";
+  toast.style.transition = "opacity 0.3s";
+
+  doc.body.appendChild(toast);
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.style.opacity = "1";
+    setTimeout(() => (toast.style.opacity = "0"), 1200);
+  }
+
+  function copy(text, isPassword = false) {
+    const ta = doc.createElement("textarea");
+    ta.value = text;
+    doc.body.appendChild(ta);
+    ta.select();
+
+    try {
+      doc.execCommand("copy");
+      showToast(isPassword ? "Copiado: ****" : `Copiado: ${text}`);
+    } catch (err) {
+      console.error("❌ Copy error", err);
+    }
+
+    doc.body.removeChild(ta);
+  }
+
+  // 🔹 Click handler global
+  doc.body.addEventListener("click", (e) => {
+    const el = e.target.closest("[data-copy]");
+    if (!el) return;
+
+    const value = el.dataset.copy;
+
+    if (value === "__ALL__") {
+      const textAll = `
+SN: ${data.SN_ID}
+Linea: ${data.lineNumber}
+Cliente: ${data.clientName}
+DNI: ${data.DocumentId}
+`.trim();
+
+      copy(textAll);
+      return;
+    }
+
+    const isPassword = value === pass;
+    copy(value, isPassword);
+  });
+}
+
 // ==============================
 // 📺 PICTURE-IN-PICTURE (PiP)
 // ==============================
@@ -146,20 +209,26 @@ async function openPiP() {
 
     // 🔹 HTML limpio
     doc.body.innerHTML = `
-      <div id="pipContent">
-        <div id="statusRow">${data.status}</div>
+  <div id="pipContent" style="padding:12px;color:#e2e8f0;font-size:13px;display:flex;flex-direction:column;gap:6px;">
+    
+    <div id="statusRow" data-copy="__ALL__" style="cursor:pointer;">
+      📊 Estado: ${data.status} 🧾
+    </div>
 
-        <div class="row"><span class="label">SN:</span> <span class="value">${data.SN_ID}</span></div>
-        <div class="row"><span class="label">Linea:</span> <span class="value">${data.lineNumber}</span></div>
-        <div class="row"><span class="label">Cliente:</span> <span class="value">${data.clientName}</span></div>
-        <div class="row"><span class="label">DNI:</span> <span class="value">${data.DocumentId}</span></div>
+    <div class="row" data-copy="${data.SN_ID}" style="cursor:pointer;">🆔 SN: ${data.SN_ID}</div>
+    <div class="row" data-copy="${data.lineNumber}" style="cursor:pointer;">📞 Linea: ${data.lineNumber}</div>
+    <div class="row" data-copy="${data.clientName}" style="cursor:pointer;">👤 Cliente: ${data.clientName}</div>
+    <div class="row" data-copy="${data.DocumentId}" style="cursor:pointer;">🪪 DNI: ${data.DocumentId}</div>
 
-        <hr>
+    <hr>
 
-        <div class="row"><span class="label">Usuario:</span> <span class="value">${user}</span></div>
-        <div class="row"><span class="label">Password:</span> <span class="value">${"*".repeat(pass.length)}</span></div>
-      </div>
-    `;
+    <div class="row" data-copy="${user}" style="cursor:pointer;">💻 Usuario: ${user}</div>
+    <div class="row" data-copy="${pass}" style="cursor:pointer;">🔑 Password: ${"*".repeat(pass.length)}</div>
+
+  </div>
+`;
+
+    setupCopyHandlers(doc, data, user, pass);
 
     applyStatusStyle(doc, data.status);
   });
@@ -253,15 +322,31 @@ if (initial) connect(initial);
 function updatePiP() {
   if (!pipWindow) return;
 
+  const doc = pipWindow.document;
   const data = getCallData();
-  const el = pipWindow.document.getElementById("pipContent");
+
+  const el = doc.getElementById("pipContent");
   if (!el) return;
 
   el.innerHTML = `
-    <div id="statusRow">📊 Estado: <span id="statusText">${data.status}</span></div>
-    <div>🧾 SN: ${data.SN_ID}</div>
-    <div>📞 Linea: ${data.lineNumber}</div>
-    <div>👤 Cliente: ${data.clientName}</div>
-    <div>🆔 DNI: ${data.DocumentId}</div>
-  `;
+  <div id="statusRow" data-copy="__ALL__" style="cursor:pointer;">
+    📊 Estado: ${data.status} 🧾
+  </div>
+
+  <div class="row" data-copy="${data.SN_ID}" style="cursor:pointer;">🆔 SN: ${data.SN_ID}</div>
+  <div class="row" data-copy="${data.lineNumber}" style="cursor:pointer;">📞 Linea: ${data.lineNumber}</div>
+  <div class="row" data-copy="${data.clientName}" style="cursor:pointer;">👤 Cliente: ${data.clientName}</div>
+  <div class="row" data-copy="${data.DocumentId}" style="cursor:pointer;">🪪 DNI: ${data.DocumentId}</div>
+`;
+
+  applyStatusStyle(doc, data.status);
+
+  // 🔹 pequeña animación
+  const statusRow = doc.getElementById("statusRow");
+  if (statusRow) {
+    statusRow.style.transition = "transform 0.05s";
+    statusRow.style.transform = "translateX(-4px)";
+    setTimeout(() => (statusRow.style.transform = "translateX(4px)"), 50);
+    setTimeout(() => (statusRow.style.transform = "translateX(0)"), 100);
+  }
 }
