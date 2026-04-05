@@ -47,23 +47,11 @@ function getCallData() {
   };
 }
 
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg.type === "GET_DATA") {
-    const data = getCallData();
+// ==============================
+// 📋 COPY SYSTEM (SIN ESTADO VIEJO)
+// ==============================
 
-    const text = `
-SN ${data.SN_ID}
-Linea: ${data.lineNumber}
-Cliente: ${data.clientName}
-DNI: ${data.DocumentId}
-`.trim();
-
-    sendResponse({ text });
-    return true;
-  }
-});
-
-function setupCopyHandlers(doc, data, user, pass) {
+function setupCopyHandlers(doc) {
   const toast = doc.createElement("div");
 
   toast.style.position = "fixed";
@@ -102,14 +90,15 @@ function setupCopyHandlers(doc, data, user, pass) {
     doc.body.removeChild(ta);
   }
 
-  // 🔹 Click handler global
-  doc.body.addEventListener("click", (e) => {
+  doc.body.addEventListener("click", async (e) => {
     const el = e.target.closest("[data-copy]");
     if (!el) return;
 
     const value = el.dataset.copy;
 
     if (value === "__ALL__") {
+      const data = getCallData();
+
       const textAll = `
 SN: ${data.SN_ID}
 Linea: ${data.lineNumber}
@@ -121,118 +110,138 @@ DNI: ${data.DocumentId}
       return;
     }
 
-    const isPassword = value === pass;
-    copy(value, isPassword);
+    if (value === "__USER__" || value === "__PASS__") {
+      const res = await chrome.storage.local.get(["user_from_storage", "password_of_storage"]);
+
+      const user = res.user_from_storage || "--";
+      const pass = res.password_of_storage || "--";
+
+      if (value === "__USER__") copy(user);
+      if (value === "__PASS__") copy(pass, true);
+
+      return;
+    }
+
+    copy(value);
   });
 }
 
 // ==============================
-// 📺 PICTURE-IN-PICTURE (PiP)
+// 📺 PICTURE-IN-PICTURE
 // ==============================
 
 let pipWindow = null;
 
 async function openPiP() {
+  pipWindow = await documentPictureInPicture.requestWindow({
+    width: 280,
+    height: 220,
+  });
+
+  const doc = pipWindow.document;
+
+  doc.body.style.margin = "0";
+
+  const style = doc.createElement("style");
+  style.textContent = `
+    body {
+      margin: 0;
+      background: #0f172a;
+      font-family: Arial, sans-serif;
+      color: #e2e8f0;
+    }
+
+    #pipContent {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .row {
+      padding: 6px 8px;
+      background: #1e293b;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    #statusRow {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .status-ok {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .status-idle {
+      background: #1e293b;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #334155;
+      margin: 6px 0;
+    }
+  `;
+  doc.head.appendChild(style);
+
+  doc.body.innerHTML = `<div id="pipContent"></div>`;
+
+  setupCopyHandlers(doc);
+
+  renderPiP();
+}
+
+// ==============================
+// 🔄 RENDER PiP (ÚNICO PUNTO)
+// ==============================
+
+async function renderPiP() {
+  if (!pipWindow) return;
+
+  const doc = pipWindow.document;
+  const el = doc.getElementById("pipContent");
+  if (!el) return;
+
   const data = getCallData();
 
-  chrome.storage.local.get(["user_from_storage", "password_of_storage"], async (res) => {
-    const user = res.user_from_storage || "--";
-    const pass = res.password_of_storage || "--";
+  const res = await chrome.storage.local.get(["user_from_storage", "password_of_storage"]);
 
-    pipWindow = await documentPictureInPicture.requestWindow({
-      width: 280,
-      height: 200,
-    });
+  const user = res.user_from_storage || "--";
+  const pass = res.password_of_storage || "--";
 
-    const doc = pipWindow.document;
-
-    // 🔹 RESET
-    doc.body.style.margin = "0";
-
-    // 🔹 ESTILOS (PRO)
-    const style = doc.createElement("style");
-    style.textContent = `
-      body {
-        margin: 0;
-        background: #0f172a;
-        font-family: Arial, sans-serif;
-        color: #e2e8f0;
-      }
-
-      #pipContent {
-        padding: 12px;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        font-size: 13px;
-      }
-
-      .row {
-        padding: 6px 8px;
-        background: #1e293b;
-        border-radius: 6px;
-      }
-
-      .label {
-        opacity: 0.7;
-      }
-
-      .value {
-        font-weight: normal;
-      }
-
-      #statusRow {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 8px;
-        border-radius: 6px;
-        font-weight: bold;
-      }
-
-      .status-ok {
-        background: #16a34a;
-        color: #fff;
-      }
-
-      .status-idle {
-        background: #1e293b;
-      }
-
-      hr {
-        border: none;
-        border-top: 1px solid #334155;
-        margin: 6px 0;
-      }
-    `;
-    doc.head.appendChild(style);
-
-    // 🔹 HTML limpio
-    doc.body.innerHTML = `
-  <div id="pipContent" style="padding:12px;color:#e2e8f0;font-size:13px;display:flex;flex-direction:column;gap:6px;">
-    
-    <div id="statusRow" data-copy="__ALL__" style="cursor:pointer;">
+  el.innerHTML = `
+    <div id="statusRow" data-copy="__ALL__">
       📊 Estado: ${data.status} 🧾
     </div>
 
-    <div class="row" data-copy="${data.SN_ID}" style="cursor:pointer;">🆔 SN: ${data.SN_ID}</div>
-    <div class="row" data-copy="${data.lineNumber}" style="cursor:pointer;">📞 Linea: ${data.lineNumber}</div>
-    <div class="row" data-copy="${data.clientName}" style="cursor:pointer;">👤 Cliente: ${data.clientName}</div>
-    <div class="row" data-copy="${data.DocumentId}" style="cursor:pointer;">🪪 DNI: ${data.DocumentId}</div>
+    <div class="row" data-copy="${data.SN_ID}">🆔 SN: ${data.SN_ID}</div>
+    <div class="row" data-copy="${data.lineNumber}">📞 Linea: ${data.lineNumber}</div>
+    <div class="row" data-copy="${data.clientName}">👤 Cliente: ${data.clientName}</div>
+    <div class="row" data-copy="${data.DocumentId}">🪪 DNI: ${data.DocumentId}</div>
 
     <hr>
 
-    <div class="row" data-copy="${user}" style="cursor:pointer;">💻 Usuario: ${user}</div>
-    <div class="row" data-copy="${pass}" style="cursor:pointer;">🔑 Password: ${"*".repeat(pass.length)}</div>
+    <div class="row" data-copy="__USER__">💻 Usuario: ${user}</div>
+    <div class="row" data-copy="__PASS__">🔑 Password: ${"*".repeat(pass.length)}</div>
+  `;
 
-  </div>
-`;
+  applyStatusStyle(doc, data.status);
 
-    setupCopyHandlers(doc, data, user, pass);
-
-    applyStatusStyle(doc, data.status);
-  });
+  animateStatus(doc);
 }
+
+// ==============================
+// 🎨 STATUS + ANIMACIÓN
+// ==============================
 
 function applyStatusStyle(doc, status) {
   const el = doc.getElementById("statusRow");
@@ -247,49 +256,36 @@ function applyStatusStyle(doc, status) {
   }
 }
 
-chrome.runtime.onMessage.addListener((msg) => {
-  if (msg.type === "OPEN_PIP") {
-    openPiP();
-  }
-});
+function animateStatus(doc) {
+  const el = doc.getElementById("statusRow");
+  if (!el) return;
+
+  el.style.transition = "transform 0.05s";
+  el.style.transform = "translateX(-4px)";
+  setTimeout(() => (el.style.transform = "translateX(4px)"), 50);
+  setTimeout(() => (el.style.transform = "translateX(0)"), 100);
+}
 
 // ==============================
-// 🔄 LIVE UPDATE (SPA - VUE FIX)
+// 🔄 LIVE UPDATE (SPA FIX)
 // ==============================
 
 const targets = {
-  number: {
-    selector: ".user-info-name",
-    node: null,
-    observer: null,
-    last: null,
-  },
-  status: {
-    selector: ".sign-icon-status",
-    node: null,
-    observer: null,
-    last: null,
-  },
+  number: { selector: ".user-info-name", node: null, observer: null, last: null },
+  status: { selector: ".sign-icon-status", node: null, observer: null, last: null },
 };
 
-// 🔹 inicializar observers al cargar
 setTimeout(() => {
   Object.keys(targets).forEach((key) => {
     const node = document.querySelector(targets[key].selector);
-    if (node) {
-      connectTarget(key, node);
-    }
+    if (node) connectTarget(key, node);
   });
 }, 1000);
 
 function connectTarget(key, node) {
   const t = targets[key];
 
-  // 🔹 limpiar observer anterior
-  if (t.observer) {
-    t.observer.disconnect();
-    t.observer = null;
-  }
+  if (t.observer) t.observer.disconnect();
 
   t.node = node;
   t.last = node.textContent.trim();
@@ -297,14 +293,13 @@ function connectTarget(key, node) {
   t.observer = new MutationObserver(() => {
     const newValue = node.textContent.trim();
 
-    // 🔹 evita ejecuciones innecesarias
     if (!newValue || newValue === t.last) return;
 
     t.last = newValue;
 
     console.log(`🔄 Cambio en ${key}:`, newValue);
 
-    updatePiP();
+    renderPiP(); // 🔥 FIX REAL
   });
 
   t.observer.observe(node, {
@@ -312,8 +307,6 @@ function connectTarget(key, node) {
     subtree: true,
     characterData: true,
   });
-
-  console.log(`✅ Observando ${key}`);
 }
 
 let ticking = false;
@@ -331,13 +324,12 @@ if (app) {
         const node = document.querySelector(t.selector);
 
         if (node && node !== t.node) {
-          console.log(`♻️ Nuevo nodo detectado: ${key}`);
+          console.log(`♻️ Nuevo nodo: ${key}`);
           connectTarget(key, node);
         }
       });
 
       applyWidth();
-
       ticking = false;
     });
   }).observe(app, {
@@ -347,37 +339,23 @@ if (app) {
 }
 
 // ==============================
-// 🔄 UPDATE PiP
+// 📩 MESSAGES
 // ==============================
 
-function updatePiP() {
-  if (!pipWindow) return;
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg.type === "OPEN_PIP") openPiP();
 
-  const doc = pipWindow.document;
-  const data = getCallData();
+  if (msg.type === "GET_DATA") {
+    const data = getCallData();
 
-  const el = doc.getElementById("pipContent");
-  if (!el) return;
+    const text = `
+SN ${data.SN_ID}
+Linea: ${data.lineNumber}
+Cliente: ${data.clientName}
+DNI: ${data.DocumentId}
+`.trim();
 
-  el.innerHTML = `
-  <div id="statusRow" data-copy="__ALL__" style="cursor:pointer;">
-    📊 Estado: ${data.status} 🧾
-  </div>
-
-  <div class="row" data-copy="${data.SN_ID}" style="cursor:pointer;">🆔 SN: ${data.SN_ID}</div>
-  <div class="row" data-copy="${data.lineNumber}" style="cursor:pointer;">📞 Linea: ${data.lineNumber}</div>
-  <div class="row" data-copy="${data.clientName}" style="cursor:pointer;">👤 Cliente: ${data.clientName}</div>
-  <div class="row" data-copy="${data.DocumentId}" style="cursor:pointer;">🪪 DNI: ${data.DocumentId}</div>
-`;
-
-  applyStatusStyle(doc, data.status);
-
-  // 🔹 pequeña animación
-  const statusRow = doc.getElementById("statusRow");
-  if (statusRow) {
-    statusRow.style.transition = "transform 0.05s";
-    statusRow.style.transform = "translateX(-4px)";
-    setTimeout(() => (statusRow.style.transform = "translateX(4px)"), 50);
-    setTimeout(() => (statusRow.style.transform = "translateX(0)"), 100);
+    sendResponse({ text });
+    return true;
   }
-}
+});
