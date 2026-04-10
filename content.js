@@ -5,27 +5,36 @@ console.log("✅ load content.js");
 // ==============================
 
 let currentWidth = 540;
+let currentHeight = 600; // 👈 NUEVO
 
-chrome.storage.local.get(["panelWidth"], (res) => {
-  if (res.panelWidth) {
-    currentWidth = Number(res.panelWidth);
-    applyWidth();
-  }
+chrome.storage.local.get(["panelWidth", "panelHeight"], (res) => {
+  if (res.panelWidth) currentWidth = Number(res.panelWidth);
+  if (res.panelHeight) currentHeight = Number(res.panelHeight);
+
+  applySize(); // 👈 unificamos
 });
 
-function applyWidth() {
+function applySize() {
   const panel = document.querySelector(".page-left");
   if (!panel) return;
 
   panel.style.border = "3px solid #b0f3";
+
   panel.style.setProperty("width", currentWidth + "px", "important");
+  panel.style.setProperty("height", currentHeight + "px", "important"); // 👈 NUEVO
 }
 
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg.type === "SET_WIDTH") {
+  if (msg.type === "SET_SIZE") {
     currentWidth = Number(msg.width);
-    chrome.storage.local.set({ panelWidth: currentWidth });
-    applyWidth();
+    currentHeight = Number(msg.height);
+
+    chrome.storage.local.set({
+      panelWidth: currentWidth,
+      panelHeight: currentHeight,
+    });
+
+    applySize();
   }
 });
 
@@ -329,7 +338,7 @@ if (app) {
         }
       });
 
-      applyWidth();
+      applySize();
       ticking = false;
     });
   }).observe(app, {

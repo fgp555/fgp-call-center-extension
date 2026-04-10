@@ -1,0 +1,961 @@
+<body data-v-d85d8780="" class="hlds-self" id="workbeanch_body">
+  <div
+    data-v-19f91420=""
+    data-v-d85d8780=""
+    class="page-left viewsagentconsolepagesaudio-video-workbenchChatBox viewsagentconsolepagesaudio-video-workbenchChatBox-ui"
+    style="width: 540px !important; border: 3px solid rgba(187, 0, 255, 0.2)"
+  >
+    <div data-v-19f91420="" class="drag-bar"></div>
+    <div data-v-19f91420="" class="page-left-top">
+      <div data-v-19f91420="" class="user-info-name number-plaintext">--</div>
+      <div data-v-19f91420="" class="button-container"><!----><!----><!----></div>
+    </div>
+    <div data-v-19f91420="" class="page-left-content">
+      <div data-v-19f91420="" class="el-tabs el-tabs--top demo-tabs">
+        <div class="el-tabs__header is-top">
+          <!---->
+          <div class="el-tabs__nav-wrap is-top">
+            <!---->
+            <div class="el-tabs__nav-scroll">
+              <div class="el-tabs__nav is-top" role="tablist" style="transform: translateX(0px)">
+                <div class="el-tabs__active-bar is-top" style="width: 0px; transform: translateX(0px)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="el-tabs__content"><!----><!----><!----></div>
+      </div>
+    </div>
+    <div data-v-19f91420="" class="page-left-foot">
+      <div data-v-19f91420="" class="information">
+        <span data-v-19f91420="">Número de llamadas de inicio de sesión actuales:</span
+        ><span data-v-19f91420="" class="information_style">--</span>
+      </div>
+      <div data-v-19f91420="" class="information">
+        <span data-v-19f91420="">Duración promedio de llamadas:</span
+        ><span data-v-19f91420="" class="information_style">--</span>
+      </div>
+      <div data-v-19f91420="" class="information">
+        <span data-v-19f91420="">Número de clientes en espera actuales:</span
+        ><span data-v-19f91420="" class="information_style">--</span>
+      </div>
+      <!---->
+    </div>
+  </div>
+  <!---->
+  <div data-v-d85d8780="" class="card-area">
+    <div
+      data-v-648a954b=""
+      data-v-d85d8780=""
+      class="card-area viewsagentconsolepagesaudio-video-workbenchAudioCardArea viewsagentconsolepagesaudio-video-workbenchAudioCardArea-ui"
+    >
+      <div data-v-4fe6f5b4="" data-v-648a954b="" style="--7891634d: undefined">
+        <style type="text/css" gs-style-id="gs-id-0"></style>
+        <div
+          id="GridstackEditorId"
+          class="grid-stack-editor grid-stack gs-12 gs-id-0 ui-droppable"
+          gs-current-row="1198"
+          style="height: 1198px"
+        >
+          <div
+            class="grid-stack-item ui-draggable-disabled ui-resizable-disabled"
+            gs-x="0"
+            gs-y="0"
+            gs-w="4"
+            gs-h="348"
+            gridstackid="1"
+          >
+            <div class="grid-stack-item-content" style="overflow-y: auto">
+              <div data-v-0fe4bb06="" class="grid-stack-close" style="display: none">
+                <img
+                  data-v-0fe4bb06=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAodJREFUaAXtmLtOwzAUhpt2QB1oX6A3qkqVGBm4CCEhlREGEF2YmVm5DGxcngQJGBiYkACVEd6gI7Qv0DKw0Jb/VASZUJ84yTGTLVlxe+xz/u8ksR2nUq64DLgMuAy4DCTIgMeNHY1GXqVS2RoMBlO1Wu2q1Wp9cv2lbOVyeQ6xq9ls9q7dbr9zflmAQqFwjsH73w4ecN3odrsfnMOktmKxeArxh+TH87yXTqezwPlMc0bYVhV7A+1bQGWV/0Sb8H3miyfHaM+HxWMB0un0RUChNQgSj1gHajzcgZuwO55RBwTbvV7vOZ/PT+H/FcVWRXsxl8td9/t9kXdiknjEoEd2OywGC0Ci4eDBJgQj3uh9CwWwCZFUPGkzArABISE+EoAkhJT4yAASEJLiYwGEQCxxs5O0+NgADMQMbBMhbIhPBBAFwpZ40sDuhaiDSVH3L0r/R7TXUY9Rf62w+C22rxIBgKCUBuINphLZlSImnnwarwOKgIlNzYqdD3QWFU++xQDImQaCTFTExZNTdjdKHaIWbIHFHkuT2KLBNLONqkP8LojdAY34V1U92g1U0Y8ikXdAI56yvYyPEkrSCqpfqmiIfU8kBmDEj/fzmhdbDCIRAM39yOb4A9xPL65/nnObELEBNAvXH/E+mC2IWABRxduEiAwQV7wtiEgAScXbgDAGkBIvDWEEIC1eEiIUwJZ4KQgWoFQq7WFzduIH+75qp8pAP+OfuikWq/gsbJecI3YvNBwOdwKDxcX7/nEKfQTBdD76U5C8Taz07GEyC4DD3SffG5zfo2103OePiXqdAPEcdrjLxmg2mxk8Rmuo6/+5z0e8BjK/W6/Xp1mBzugy4DLgMuAykDQDXwE9xWv9nJ6ZAAAAAElFTkSuQmCC"
+                />
+              </div>
+              <div data-v-b110bfae="" class="grid-stack-fold">
+                <img
+                  data-v-b110bfae=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAr1JREFUaAXtVj1oU1EU7ksqiUHy80AjmL8hQ0ucnB1iQbBDKf5RHEQwOEld7Kibm3WqbtKCnSo41MGKOogFt3Ry6JAhf6CgggmICTaJ3wc98hBM3315AcFz4XLuPe/c73znu/e9+yYmtKkCqoAqoAqoAqqAKqAKqAKqwL+owGAwsNjHyW1s4Nlsdrbf76+QfCAQWKzValvjKGQsBaTT6QWQXYf6h0jasqyfMFcbjcYG5362oJ9gxMpkMjdAfA3DSQc281yIx+MfW63WjsM/8tDXAqD8Esjz2MjO1jBuocfpw7O5WCz2vd1uv8fclxbwBQUgIH8PBO878HbD4fBpdvh2xc8Yxsp8VCtKecYBIQvHZgX2poDgzO+EQqFzlUrlM335fP5ot9t9iZhTjphH9Xp9EbED8XmxI+1AsVichJpP/iC/DfJnhDxJcUwfyG4LSa7hWmKIz4v1vANQNQRVN0Bk3pGYn8qLzWbzh8P3e5hKpQ5j8gx9VpwoahPFLaDIrvhMrKcdKBQKRzqdzgsneRB5mkwm5/9GnqT4jDGMFZLEIBYxxWdijQuAijY+hW+QZEYS4aJ6XCqVrpTLZX7vhzbGMJZrHIEzxCS2w+dqaHSEcrnc8V6v9xqqnRR0qPkAF9SSzE0s3oFlYN2WNcD6EAwGz1ar1U/iO8i6vgdAPgfyb5FwSkCR8C7I35G5qcV98Ar3Qg/rZDePAf+8bdvPv6G5wXNVAP5rpvFfQ/LZfVB++m7hTC+7STIsBkW8i0ajXxHDF5snwkaey4lEYgvH6suwtXzm6h2A8qsAPbEPtofzew3kHx4E7vY5sYiJ+D2uYS7mdLPeVQEChCPTRb+EC2hdfH5ZYhKbOUwwXRUQiUTmAHwdL9gUzvymSQKTWGJjJ6aZizlN1mqsKqAKqAKqgCqgCqgCqoAqoAr8fwr8AmGJEUQ0ch9GAAAAAElFTkSuQmCC"
+                  style="display: none"
+                /><!---->
+              </div>
+              <div data-v-bebab0de="" class="card">
+                <div data-v-bebab0de="" class="aicc-widget-title card-tittle">Información de la sesión</div>
+                <form
+                  data-v-bebab0de=""
+                  class="el-form el-form--default el-form--label-left sweet-form-item0593556110028668"
+                >
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-120"
+                  >
+                    <div class="el-form-item__label-wrap" style="margin-right: 61px">
+                      <div id="el-id-3673-120" class="el-form-item__label" style="width: auto" title="Llamante">
+                        Llamante
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="callerNo el-tooltip__trigger el-tooltip__trigger">--</div>
+                      <div
+                        data-v-bebab0de=""
+                        class="show-title-recall"
+                        id="show_title"
+                        value="Devolución de llamada"
+                        style="display: none"
+                      >
+                        <div data-v-bebab0de="" class="call_back_img" id="user_tel_img" style="display: none"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-122"
+                  >
+                    <div class="el-form-item__label-wrap" style="margin-right: 65px">
+                      <div id="el-id-3673-122" class="el-form-item__label" style="width: auto" title="Llamado">
+                        Llamado
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="calledNo el-tooltip__trigger el-tooltip__trigger">--</div>
+                    </div>
+                  </div>
+                  <!---->
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-124"
+                  >
+                    <div class="el-form-item__label-wrap" style="margin-right: 4px">
+                      <div id="el-id-3673-124" class="el-form-item__label" style="width: auto" title="Número manejado">
+                        Número manejado
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="handledNumber el-tooltip__trigger el-tooltip__trigger">--</div>
+                      <!---->
+                    </div>
+                  </div>
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-127"
+                  >
+                    <div class="el-form-item__label-wrap">
+                      <div
+                        id="el-id-3673-127"
+                        class="el-form-item__label"
+                        style="width: auto"
+                        title="Cola de habilidades"
+                      >
+                        Cola de habilidades
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="callskill el-tooltip__trigger el-tooltip__trigger">--</div>
+                    </div>
+                  </div>
+                  <!----><!---->
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-129"
+                    style="display: none"
+                  >
+                    <div class="el-form-item__label-wrap">
+                      <div
+                        id="el-id-3673-129"
+                        class="el-form-item__label"
+                        style="width: auto"
+                        title="Grabación de voz inteligente"
+                      >
+                        Grabación de voz inteligente
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="intel-callskill el-tooltip__trigger el-tooltip__trigger">--</div>
+                    </div>
+                  </div>
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-131"
+                    style="display: none"
+                  >
+                    <div class="el-form-item__label-wrap">
+                      <div
+                        id="el-id-3673-131"
+                        class="el-form-item__label"
+                        style="width: auto"
+                        title="Solicitud de Negocio"
+                      >
+                        Solicitud de Negocio
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="labelname el-tooltip__trigger el-tooltip__trigger">&gt;</div>
+                    </div>
+                  </div>
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-133"
+                  >
+                    <div class="el-form-item__label-wrap" style="margin-right: 34px">
+                      <div id="el-id-3673-133" class="el-form-item__label" style="width: auto" title="ID de llamada">
+                        ID de llamada
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="callId el-tooltip__trigger el-tooltip__trigger">--</div>
+                    </div>
+                  </div>
+                  <div
+                    data-v-bebab0de=""
+                    class="el-form-item asterisk-left el-form-item--label-left"
+                    role="group"
+                    aria-labelledby="el-id-3673-135"
+                  >
+                    <div class="el-form-item__label-wrap">
+                      <div
+                        id="el-id-3673-135"
+                        class="el-form-item__label"
+                        style="width: auto"
+                        title="Nombre del proceso"
+                      >
+                        Nombre del proceso
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-bebab0de="" class="peruProcessName el-tooltip__trigger el-tooltip__trigger">--</div>
+                    </div>
+                  </div>
+                </form>
+                <!---->
+              </div>
+            </div>
+          </div>
+          <div
+            class="grid-stack-item ui-draggable-disabled ui-resizable-disabled"
+            gs-x="4"
+            gs-y="0"
+            gs-w="4"
+            gs-h="280"
+            gridstackid="2"
+          >
+            <div class="grid-stack-item-content" style="overflow-y: auto">
+              <div data-v-0fe4bb06="" class="grid-stack-close" style="display: none">
+                <img
+                  data-v-0fe4bb06=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAodJREFUaAXtmLtOwzAUhpt2QB1oX6A3qkqVGBm4CCEhlREGEF2YmVm5DGxcngQJGBiYkACVEd6gI7Qv0DKw0Jb/VASZUJ84yTGTLVlxe+xz/u8ksR2nUq64DLgMuAy4DCTIgMeNHY1GXqVS2RoMBlO1Wu2q1Wp9cv2lbOVyeQ6xq9ls9q7dbr9zflmAQqFwjsH73w4ecN3odrsfnMOktmKxeArxh+TH87yXTqezwPlMc0bYVhV7A+1bQGWV/0Sb8H3miyfHaM+HxWMB0un0RUChNQgSj1gHajzcgZuwO55RBwTbvV7vOZ/PT+H/FcVWRXsxl8td9/t9kXdiknjEoEd2OywGC0Ci4eDBJgQj3uh9CwWwCZFUPGkzArABISE+EoAkhJT4yAASEJLiYwGEQCxxs5O0+NgADMQMbBMhbIhPBBAFwpZ40sDuhaiDSVH3L0r/R7TXUY9Rf62w+C22rxIBgKCUBuINphLZlSImnnwarwOKgIlNzYqdD3QWFU++xQDImQaCTFTExZNTdjdKHaIWbIHFHkuT2KLBNLONqkP8LojdAY34V1U92g1U0Y8ikXdAI56yvYyPEkrSCqpfqmiIfU8kBmDEj/fzmhdbDCIRAM39yOb4A9xPL65/nnObELEBNAvXH/E+mC2IWABRxduEiAwQV7wtiEgAScXbgDAGkBIvDWEEIC1eEiIUwJZ4KQgWoFQq7WFzduIH+75qp8pAP+OfuikWq/gsbJecI3YvNBwOdwKDxcX7/nEKfQTBdD76U5C8Taz07GEyC4DD3SffG5zfo2103OePiXqdAPEcdrjLxmg2mxk8Rmuo6/+5z0e8BjK/W6/Xp1mBzugy4DLgMuAykDQDXwE9xWv9nJ6ZAAAAAElFTkSuQmCC"
+                />
+              </div>
+              <div data-v-b110bfae="" class="grid-stack-fold">
+                <img
+                  data-v-b110bfae=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAr1JREFUaAXtVj1oU1EU7ksqiUHy80AjmL8hQ0ucnB1iQbBDKf5RHEQwOEld7Kibm3WqbtKCnSo41MGKOogFt3Ry6JAhf6CgggmICTaJ3wc98hBM3315AcFz4XLuPe/c73znu/e9+yYmtKkCqoAqoAqoAqqAKqAKqAKqwL+owGAwsNjHyW1s4Nlsdrbf76+QfCAQWKzValvjKGQsBaTT6QWQXYf6h0jasqyfMFcbjcYG5362oJ9gxMpkMjdAfA3DSQc281yIx+MfW63WjsM/8tDXAqD8Esjz2MjO1jBuocfpw7O5WCz2vd1uv8fclxbwBQUgIH8PBO878HbD4fBpdvh2xc8Yxsp8VCtKecYBIQvHZgX2poDgzO+EQqFzlUrlM335fP5ot9t9iZhTjphH9Xp9EbED8XmxI+1AsVichJpP/iC/DfJnhDxJcUwfyG4LSa7hWmKIz4v1vANQNQRVN0Bk3pGYn8qLzWbzh8P3e5hKpQ5j8gx9VpwoahPFLaDIrvhMrKcdKBQKRzqdzgsneRB5mkwm5/9GnqT4jDGMFZLEIBYxxWdijQuAijY+hW+QZEYS4aJ6XCqVrpTLZX7vhzbGMJZrHIEzxCS2w+dqaHSEcrnc8V6v9xqqnRR0qPkAF9SSzE0s3oFlYN2WNcD6EAwGz1ar1U/iO8i6vgdAPgfyb5FwSkCR8C7I35G5qcV98Ar3Qg/rZDePAf+8bdvPv6G5wXNVAP5rpvFfQ/LZfVB++m7hTC+7STIsBkW8i0ajXxHDF5snwkaey4lEYgvH6suwtXzm6h2A8qsAPbEPtofzew3kHx4E7vY5sYiJ+D2uYS7mdLPeVQEChCPTRb+EC2hdfH5ZYhKbOUwwXRUQiUTmAHwdL9gUzvymSQKTWGJjJ6aZizlN1mqsKqAKqAKqgCqgCqgCqoAqoAr8fwr8AmGJEUQ0ch9GAAAAAElFTkSuQmCC"
+                  style="display: none"
+                /><!---->
+              </div>
+              <div data-v-0fc48045="" class="card">
+                <div data-v-0fc48045="" class="aicc-widget-title card-tittle">NPS Satisfacción</div>
+                <form
+                  data-v-0fc48045=""
+                  class="el-form el-form--default el-form--label-left sweet-form-item05384832398980702"
+                >
+                  <div
+                    data-v-0fc48045=""
+                    class="el-form-item asterisk-left el-form-item--label-left item"
+                    role="group"
+                    aria-labelledby="el-id-3673-112"
+                  >
+                    <div class="el-form-item__label-wrap" style="margin-right: 109px">
+                      <div id="el-id-3673-112" class="el-form-item__label" style="width: auto" title="NPS1">NPS1</div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-0fc48045="" class="img-nps-div el-tooltip__trigger el-tooltip__trigger">
+                        <!---->
+                        &nbsp;1
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    data-v-0fc48045=""
+                    class="el-form-item asterisk-left el-form-item--label-left item"
+                    role="group"
+                    aria-labelledby="el-id-3673-114"
+                  >
+                    <div class="el-form-item__label-wrap" style="margin-right: 109px">
+                      <div id="el-id-3673-114" class="el-form-item__label" style="width: auto" title="NPS2">NPS2</div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-0fc48045="" class="img-nps-div el-tooltip__trigger el-tooltip__trigger">
+                        <!---->
+                        &nbsp;1
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    data-v-0fc48045=""
+                    class="el-form-item asterisk-left el-form-item--label-left item"
+                    role="group"
+                    aria-labelledby="el-id-3673-116"
+                  >
+                    <div class="el-form-item__label-wrap">
+                      <div
+                        id="el-id-3673-116"
+                        class="el-form-item__label"
+                        style="width: auto"
+                        title="Transferir llamadas a encuesta"
+                      >
+                        Transferir llamadas a encuesta
+                      </div>
+                    </div>
+                    <div class="el-form-item__content"><div data-v-0fc48045="" class="el-tooltip__trigger">3</div></div>
+                  </div>
+                  <div
+                    data-v-0fc48045=""
+                    class="el-form-item asterisk-left el-form-item--label-left item"
+                    role="group"
+                    aria-labelledby="el-id-3673-118"
+                  >
+                    <div class="el-form-item__label-wrap">
+                      <div
+                        id="el-id-3673-118"
+                        class="el-form-item__label"
+                        style="width: auto"
+                        title="Proporción de llamadas transferidas"
+                      >
+                        Proporción de llamadas transferidas
+                      </div>
+                    </div>
+                    <div class="el-form-item__content">
+                      <div data-v-0fc48045="" class="el-tooltip__trigger">25.0%</div>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div
+            class="grid-stack-item ui-draggable-disabled ui-resizable-disabled"
+            gs-x="4"
+            gs-y="280"
+            gs-w="4"
+            gs-h="330"
+            gridstackid="3"
+          >
+            <div class="grid-stack-item-content" style="overflow-y: auto">
+              <div data-v-0fe4bb06="" class="grid-stack-close" style="display: none">
+                <img
+                  data-v-0fe4bb06=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAodJREFUaAXtmLtOwzAUhpt2QB1oX6A3qkqVGBm4CCEhlREGEF2YmVm5DGxcngQJGBiYkACVEd6gI7Qv0DKw0Jb/VASZUJ84yTGTLVlxe+xz/u8ksR2nUq64DLgMuAy4DCTIgMeNHY1GXqVS2RoMBlO1Wu2q1Wp9cv2lbOVyeQ6xq9ls9q7dbr9zflmAQqFwjsH73w4ecN3odrsfnMOktmKxeArxh+TH87yXTqezwPlMc0bYVhV7A+1bQGWV/0Sb8H3miyfHaM+HxWMB0un0RUChNQgSj1gHajzcgZuwO55RBwTbvV7vOZ/PT+H/FcVWRXsxl8td9/t9kXdiknjEoEd2OywGC0Ci4eDBJgQj3uh9CwWwCZFUPGkzArABISE+EoAkhJT4yAASEJLiYwGEQCxxs5O0+NgADMQMbBMhbIhPBBAFwpZ40sDuhaiDSVH3L0r/R7TXUY9Rf62w+C22rxIBgKCUBuINphLZlSImnnwarwOKgIlNzYqdD3QWFU++xQDImQaCTFTExZNTdjdKHaIWbIHFHkuT2KLBNLONqkP8LojdAY34V1U92g1U0Y8ikXdAI56yvYyPEkrSCqpfqmiIfU8kBmDEj/fzmhdbDCIRAM39yOb4A9xPL65/nnObELEBNAvXH/E+mC2IWABRxduEiAwQV7wtiEgAScXbgDAGkBIvDWEEIC1eEiIUwJZ4KQgWoFQq7WFzduIH+75qp8pAP+OfuikWq/gsbJecI3YvNBwOdwKDxcX7/nEKfQTBdD76U5C8Taz07GEyC4DD3SffG5zfo2103OePiXqdAPEcdrjLxmg2mxk8Rmuo6/+5z0e8BjK/W6/Xp1mBzugy4DLgMuAykDQDXwE9xWv9nJ6ZAAAAAElFTkSuQmCC"
+                />
+              </div>
+              <div data-v-b110bfae="" class="grid-stack-fold">
+                <img
+                  data-v-b110bfae=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAr1JREFUaAXtVj1oU1EU7ksqiUHy80AjmL8hQ0ucnB1iQbBDKf5RHEQwOEld7Kibm3WqbtKCnSo41MGKOogFt3Ry6JAhf6CgggmICTaJ3wc98hBM3315AcFz4XLuPe/c73znu/e9+yYmtKkCqoAqoAqoAqqAKqAKqAKqwL+owGAwsNjHyW1s4Nlsdrbf76+QfCAQWKzValvjKGQsBaTT6QWQXYf6h0jasqyfMFcbjcYG5362oJ9gxMpkMjdAfA3DSQc281yIx+MfW63WjsM/8tDXAqD8Esjz2MjO1jBuocfpw7O5WCz2vd1uv8fclxbwBQUgIH8PBO878HbD4fBpdvh2xc8Yxsp8VCtKecYBIQvHZgX2poDgzO+EQqFzlUrlM335fP5ot9t9iZhTjphH9Xp9EbED8XmxI+1AsVichJpP/iC/DfJnhDxJcUwfyG4LSa7hWmKIz4v1vANQNQRVN0Bk3pGYn8qLzWbzh8P3e5hKpQ5j8gx9VpwoahPFLaDIrvhMrKcdKBQKRzqdzgsneRB5mkwm5/9GnqT4jDGMFZLEIBYxxWdijQuAijY+hW+QZEYS4aJ6XCqVrpTLZX7vhzbGMJZrHIEzxCS2w+dqaHSEcrnc8V6v9xqqnRR0qPkAF9SSzE0s3oFlYN2WNcD6EAwGz1ar1U/iO8i6vgdAPgfyb5FwSkCR8C7I35G5qcV98Ar3Qg/rZDePAf+8bdvPv6G5wXNVAP5rpvFfQ/LZfVB++m7hTC+7STIsBkW8i0ajXxHDF5snwkaey4lEYgvH6suwtXzm6h2A8qsAPbEPtofzew3kHx4E7vY5sYiJ+D2uYS7mdLPeVQEChCPTRb+EC2hdfH5ZYhKbOUwwXRUQiUTmAHwdL9gUzvymSQKTWGJjJ6aZizlN1mqsKqAKqAKqgCqgCqgCqoAqoAr8fwr8AmGJEUQ0ch9GAAAAAElFTkSuQmCC"
+                  style="display: none"
+                /><!---->
+              </div>
+              <div data-v-b3a20441="" class="card">
+                <div data-v-b3a20441="" class="aicc-widget-title card-tittle">Transferir registro</div>
+                <!----><!---->
+                <div data-v-b3a20441="" class="hlds-p-vertical--small hlds-is-relative" style="text-align: center">
+                  <div data-v-b3a20441="" class="no-data">No hay datos disponibles.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="grid-stack-item ui-draggable-disabled ui-resizable-disabled"
+            gs-x="0"
+            gs-y="348"
+            gs-w="4"
+            gs-h="330"
+            gridstackid="4"
+          >
+            <div class="grid-stack-item-content">
+              <div data-v-0fe4bb06="" class="grid-stack-close" style="display: none">
+                <img
+                  data-v-0fe4bb06=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAodJREFUaAXtmLtOwzAUhpt2QB1oX6A3qkqVGBm4CCEhlREGEF2YmVm5DGxcngQJGBiYkACVEd6gI7Qv0DKw0Jb/VASZUJ84yTGTLVlxe+xz/u8ksR2nUq64DLgMuAy4DCTIgMeNHY1GXqVS2RoMBlO1Wu2q1Wp9cv2lbOVyeQ6xq9ls9q7dbr9zflmAQqFwjsH73w4ecN3odrsfnMOktmKxeArxh+TH87yXTqezwPlMc0bYVhV7A+1bQGWV/0Sb8H3miyfHaM+HxWMB0un0RUChNQgSj1gHajzcgZuwO55RBwTbvV7vOZ/PT+H/FcVWRXsxl8td9/t9kXdiknjEoEd2OywGC0Ci4eDBJgQj3uh9CwWwCZFUPGkzArABISE+EoAkhJT4yAASEJLiYwGEQCxxs5O0+NgADMQMbBMhbIhPBBAFwpZ40sDuhaiDSVH3L0r/R7TXUY9Rf62w+C22rxIBgKCUBuINphLZlSImnnwarwOKgIlNzYqdD3QWFU++xQDImQaCTFTExZNTdjdKHaIWbIHFHkuT2KLBNLONqkP8LojdAY34V1U92g1U0Y8ikXdAI56yvYyPEkrSCqpfqmiIfU8kBmDEj/fzmhdbDCIRAM39yOb4A9xPL65/nnObELEBNAvXH/E+mC2IWABRxduEiAwQV7wtiEgAScXbgDAGkBIvDWEEIC1eEiIUwJZ4KQgWoFQq7WFzduIH+75qp8pAP+OfuikWq/gsbJecI3YvNBwOdwKDxcX7/nEKfQTBdD76U5C8Taz07GEyC4DD3SffG5zfo2103OePiXqdAPEcdrjLxmg2mxk8Rmuo6/+5z0e8BjK/W6/Xp1mBzugy4DLgMuAykDQDXwE9xWv9nJ6ZAAAAAElFTkSuQmCC"
+                />
+              </div>
+              <div data-v-b110bfae="" class="grid-stack-fold">
+                <img
+                  data-v-b110bfae=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAr1JREFUaAXtVj1oU1EU7ksqiUHy80AjmL8hQ0ucnB1iQbBDKf5RHEQwOEld7Kibm3WqbtKCnSo41MGKOogFt3Ry6JAhf6CgggmICTaJ3wc98hBM3315AcFz4XLuPe/c73znu/e9+yYmtKkCqoAqoAqoAqqAKqAKqAKqwL+owGAwsNjHyW1s4Nlsdrbf76+QfCAQWKzValvjKGQsBaTT6QWQXYf6h0jasqyfMFcbjcYG5362oJ9gxMpkMjdAfA3DSQc281yIx+MfW63WjsM/8tDXAqD8Esjz2MjO1jBuocfpw7O5WCz2vd1uv8fclxbwBQUgIH8PBO878HbD4fBpdvh2xc8Yxsp8VCtKecYBIQvHZgX2poDgzO+EQqFzlUrlM335fP5ot9t9iZhTjphH9Xp9EbED8XmxI+1AsVichJpP/iC/DfJnhDxJcUwfyG4LSa7hWmKIz4v1vANQNQRVN0Bk3pGYn8qLzWbzh8P3e5hKpQ5j8gx9VpwoahPFLaDIrvhMrKcdKBQKRzqdzgsneRB5mkwm5/9GnqT4jDGMFZLEIBYxxWdijQuAijY+hW+QZEYS4aJ6XCqVrpTLZX7vhzbGMJZrHIEzxCS2w+dqaHSEcrnc8V6v9xqqnRR0qPkAF9SSzE0s3oFlYN2WNcD6EAwGz1ar1U/iO8i6vgdAPgfyb5FwSkCR8C7I35G5qcV98Ar3Qg/rZDePAf+8bdvPv6G5wXNVAP5rpvFfQ/LZfVB++m7hTC+7STIsBkW8i0ajXxHDF5snwkaey4lEYgvH6suwtXzm6h2A8qsAPbEPtofzew3kHx4E7vY5sYiJ+D2uYS7mdLPeVQEChCPTRb+EC2hdfH5ZYhKbOUwwXRUQiUTmAHwdL9gUzvymSQKTWGJjJ6aZizlN1mqsKqAKqAKqgCqgCqgCqoAqoAr8fwr8AmGJEUQ0ch9GAAAAAElFTkSuQmCC"
+                  style="display: none"
+                /><!---->
+              </div>
+              <div data-v-63f5dddd="" class="card">
+                <div data-v-63f5dddd="" class="aicc-widget-title card-tittle">Llamada de transferencia</div>
+                <div data-v-63f5dddd="" class="second-title">Transferir notas</div>
+                <div data-v-63f5dddd="" class="transfer-notes">
+                  <div data-v-63f5dddd="" class="transfer-notes-row">
+                    <div data-v-63f5dddd="" class="label-title">Desde:</div>
+                    <div data-v-63f5dddd="" class="label-content">
+                      <span data-v-63f5dddd="" class="el-tooltip__trigger"></span>
+                    </div>
+                  </div>
+                  <div data-v-63f5dddd="" class="transfer-notes-row transfer-notes-row-second">
+                    <div data-v-63f5dddd="" class="label-title">Reenviar información</div>
+                    <div data-v-63f5dddd="" class="label-content">
+                      <span data-v-63f5dddd="" class="el-tooltip__trigger"></span>
+                    </div>
+                  </div>
+                </div>
+                <!---->
+                <form
+                  data-v-63f5dddd=""
+                  class="el-form el-form--default el-form--label-left sweet-form-item004537220793847374"
+                  label="Tipo"
+                ></form>
+                <!---->
+                <form
+                  data-v-63f5dddd=""
+                  class="el-form el-form--default el-form--label-left sweet-form-item08374676336812763"
+                  label="Traslado"
+                ></form>
+              </div>
+              <div class="el-overlay" style="z-index: 2033; display: none">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="el-id-3673-151"
+                  aria-describedby="el-id-3673-152"
+                  class="el-overlay-dialog"
+                ></div>
+              </div>
+              <div class="el-overlay" style="z-index: 2034; display: none">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="el-id-3673-153"
+                  aria-describedby="el-id-3673-154"
+                  class="el-overlay-dialog"
+                ></div>
+              </div>
+              <div class="el-overlay" style="z-index: 2035; display: none">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="el-id-3673-155"
+                  aria-describedby="el-id-3673-156"
+                  class="el-overlay-dialog"
+                ></div>
+              </div>
+              <div class="el-overlay" style="z-index: 2036; display: none">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="el-id-3673-157"
+                  aria-describedby="el-id-3673-158"
+                  class="el-overlay-dialog"
+                ></div>
+              </div>
+              <div class="el-overlay" style="z-index: 2037; display: none">
+                <div
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="el-id-3673-159"
+                  aria-describedby="el-id-3673-160"
+                  class="el-overlay-dialog"
+                ></div>
+              </div>
+              <!---->
+            </div>
+          </div>
+          <div
+            class="grid-stack-item ui-draggable-disabled ui-resizable-disabled"
+            gs-x="4"
+            gs-y="610"
+            gs-w="4"
+            gs-h="533"
+            gridstackid="5"
+          >
+            <div class="grid-stack-item-content" style="overflow-y: auto">
+              <div data-v-0fe4bb06="" class="grid-stack-close" style="display: none">
+                <img
+                  data-v-0fe4bb06=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAodJREFUaAXtmLtOwzAUhpt2QB1oX6A3qkqVGBm4CCEhlREGEF2YmVm5DGxcngQJGBiYkACVEd6gI7Qv0DKw0Jb/VASZUJ84yTGTLVlxe+xz/u8ksR2nUq64DLgMuAy4DCTIgMeNHY1GXqVS2RoMBlO1Wu2q1Wp9cv2lbOVyeQ6xq9ls9q7dbr9zflmAQqFwjsH73w4ecN3odrsfnMOktmKxeArxh+TH87yXTqezwPlMc0bYVhV7A+1bQGWV/0Sb8H3miyfHaM+HxWMB0un0RUChNQgSj1gHajzcgZuwO55RBwTbvV7vOZ/PT+H/FcVWRXsxl8td9/t9kXdiknjEoEd2OywGC0Ci4eDBJgQj3uh9CwWwCZFUPGkzArABISE+EoAkhJT4yAASEJLiYwGEQCxxs5O0+NgADMQMbBMhbIhPBBAFwpZ40sDuhaiDSVH3L0r/R7TXUY9Rf62w+C22rxIBgKCUBuINphLZlSImnnwarwOKgIlNzYqdD3QWFU++xQDImQaCTFTExZNTdjdKHaIWbIHFHkuT2KLBNLONqkP8LojdAY34V1U92g1U0Y8ikXdAI56yvYyPEkrSCqpfqmiIfU8kBmDEj/fzmhdbDCIRAM39yOb4A9xPL65/nnObELEBNAvXH/E+mC2IWABRxduEiAwQV7wtiEgAScXbgDAGkBIvDWEEIC1eEiIUwJZ4KQgWoFQq7WFzduIH+75qp8pAP+OfuikWq/gsbJecI3YvNBwOdwKDxcX7/nEKfQTBdD76U5C8Taz07GEyC4DD3SffG5zfo2103OePiXqdAPEcdrjLxmg2mxk8Rmuo6/+5z0e8BjK/W6/Xp1mBzugy4DLgMuAykDQDXwE9xWv9nJ6ZAAAAAElFTkSuQmCC"
+                />
+              </div>
+              <div data-v-b110bfae="" class="grid-stack-fold">
+                <img
+                  data-v-b110bfae=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAr1JREFUaAXtVj1oU1EU7ksqiUHy80AjmL8hQ0ucnB1iQbBDKf5RHEQwOEld7Kibm3WqbtKCnSo41MGKOogFt3Ry6JAhf6CgggmICTaJ3wc98hBM3315AcFz4XLuPe/c73znu/e9+yYmtKkCqoAqoAqoAqqAKqAKqAKqwL+owGAwsNjHyW1s4Nlsdrbf76+QfCAQWKzValvjKGQsBaTT6QWQXYf6h0jasqyfMFcbjcYG5362oJ9gxMpkMjdAfA3DSQc281yIx+MfW63WjsM/8tDXAqD8Esjz2MjO1jBuocfpw7O5WCz2vd1uv8fclxbwBQUgIH8PBO878HbD4fBpdvh2xc8Yxsp8VCtKecYBIQvHZgX2poDgzO+EQqFzlUrlM335fP5ot9t9iZhTjphH9Xp9EbED8XmxI+1AsVichJpP/iC/DfJnhDxJcUwfyG4LSa7hWmKIz4v1vANQNQRVN0Bk3pGYn8qLzWbzh8P3e5hKpQ5j8gx9VpwoahPFLaDIrvhMrKcdKBQKRzqdzgsneRB5mkwm5/9GnqT4jDGMFZLEIBYxxWdijQuAijY+hW+QZEYS4aJ6XCqVrpTLZX7vhzbGMJZrHIEzxCS2w+dqaHSEcrnc8V6v9xqqnRR0qPkAF9SSzE0s3oFlYN2WNcD6EAwGz1ar1U/iO8i6vgdAPgfyb5FwSkCR8C7I35G5qcV98Ar3Qg/rZDePAf+8bdvPv6G5wXNVAP5rpvFfQ/LZfVB++m7hTC+7STIsBkW8i0ajXxHDF5snwkaey4lEYgvH6suwtXzm6h2A8qsAPbEPtofzew3kHx4E7vY5sYiJ+D2uYS7mdLPeVQEChCPTRb+EC2hdfH5ZYhKbOUwwXRUQiUTmAHwdL9gUzvymSQKTWGJjJ6aZizlN1mqsKqAKqAKqgCqgCqgCqoAqoAr8fwr8AmGJEUQ0ch9GAAAAAElFTkSuQmCC"
+                  style="display: none"
+                /><!---->
+              </div>
+              <div data-v-09ab65ba="" class="custinfo-content-container">
+                <div data-v-09ab65ba="" class="custinfo-content">
+                  <div data-v-09ab65ba="" class="aicc-widget-title custinfo-title">Información del cliente</div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">tipo de cliente</div>
+                    <div
+                      data-v-09ab65ba=""
+                      class="item-content number-plaintext el-tooltip__trigger el-tooltip__trigger"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">Repetir llamadas a clientes</div>
+                    <div
+                      data-v-09ab65ba=""
+                      class="item-content number-plaintext el-tooltip__trigger el-tooltip__trigger"
+                      style="color: rgb(28, 28, 28); background-color: white"
+                    >
+                      <span data-v-09ab65ba="">--</span>
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">Nombre del cliente</div>
+                    <div
+                      data-v-09ab65ba=""
+                      class="item-content number-plaintext el-tooltip__trigger el-tooltip__trigger"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">ID de cliente</div>
+                    <div
+                      data-v-09ab65ba=""
+                      class="item-content number-plaintext el-tooltip__trigger el-tooltip__trigger"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">período de facturación</div>
+                    <div
+                      data-v-09ab65ba=""
+                      class="item-content number-plaintext el-tooltip__trigger el-tooltip__trigger"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">SOT</div>
+                    <div
+                      data-v-09ab65ba=""
+                      class="item-content number-plaintext el-tooltip__trigger el-tooltip__trigger"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">Resultado de Aceptación de Baja</div>
+                    <div
+                      data-v-09ab65ba=""
+                      class="item-content number-plaintext el-tooltip__trigger el-tooltip__trigger"
+                    >
+                      --
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">Línea Cliente</div>
+                    <div data-v-09ab65ba="" class="item-content-fixed">
+                      <div
+                        data-v-09ab65ba=""
+                        class="customer-line number-plaintext text-ellipsis el-tooltip__trigger el-tooltip__trigger"
+                      >
+                        --
+                      </div>
+                      <div data-v-09ab65ba="" class="el-tooltip__trigger">
+                        <div data-v-09ab65ba="" id="set_number_img" class="el-tooltip__trigger"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">Doc Identidad</div>
+                    <div data-v-09ab65ba="" class="item-content-fixed">
+                      <div
+                        data-v-09ab65ba=""
+                        class="doc-number number-plaintext text-ellipsis el-tooltip__trigger el-tooltip__trigger"
+                      >
+                        --
+                      </div>
+                      <div data-v-09ab65ba="" class="el-tooltip__trigger">
+                        <div data-v-09ab65ba="" id="set_number_img" class="el-tooltip__trigger"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-v-09ab65ba="" class="msg-item">
+                    <div data-v-09ab65ba="" class="item-label">Documento Identidad Type</div>
+                    <div data-v-09ab65ba="" class="el-dropdown doc-type-dropdown">
+                      <span
+                        data-v-09ab65ba=""
+                        class="item-content tooLong200px el-tooltip__trigger el-tooltip__trigger"
+                        id="el-id-3673-145"
+                        role="button"
+                        tabindex="0"
+                        aria-controls="el-id-3673-146"
+                        aria-expanded="false"
+                        aria-haspopup="menu"
+                        >--
+                        <i data-v-09ab65ba="" class="el-icon el-icon--right"
+                          ><svg data-v-09ab65ba="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                            <path
+                              fill="currentColor"
+                              d="M831.872 340.864 512 652.672 192.128 340.864a30.592 30.592 0 0 0-42.752 0 29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728 30.592 30.592 0 0 0-42.752 0z"
+                            ></path></svg></i></span
+                      ><!---->
+                    </div>
+                  </div>
+                  <!---->
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="grid-stack-item ui-draggable-disabled ui-resizable-disabled"
+            gs-x="0"
+            gs-y="678"
+            gs-w="4"
+            gs-h="520"
+            gridstackid="6"
+          >
+            <div class="grid-stack-item-content" style="overflow-y: auto">
+              <div data-v-0fe4bb06="" class="grid-stack-close" style="display: none">
+                <img
+                  data-v-0fe4bb06=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAodJREFUaAXtmLtOwzAUhpt2QB1oX6A3qkqVGBm4CCEhlREGEF2YmVm5DGxcngQJGBiYkACVEd6gI7Qv0DKw0Jb/VASZUJ84yTGTLVlxe+xz/u8ksR2nUq64DLgMuAy4DCTIgMeNHY1GXqVS2RoMBlO1Wu2q1Wp9cv2lbOVyeQ6xq9ls9q7dbr9zflmAQqFwjsH73w4ecN3odrsfnMOktmKxeArxh+TH87yXTqezwPlMc0bYVhV7A+1bQGWV/0Sb8H3miyfHaM+HxWMB0un0RUChNQgSj1gHajzcgZuwO55RBwTbvV7vOZ/PT+H/FcVWRXsxl8td9/t9kXdiknjEoEd2OywGC0Ci4eDBJgQj3uh9CwWwCZFUPGkzArABISE+EoAkhJT4yAASEJLiYwGEQCxxs5O0+NgADMQMbBMhbIhPBBAFwpZ40sDuhaiDSVH3L0r/R7TXUY9Rf62w+C22rxIBgKCUBuINphLZlSImnnwarwOKgIlNzYqdD3QWFU++xQDImQaCTFTExZNTdjdKHaIWbIHFHkuT2KLBNLONqkP8LojdAY34V1U92g1U0Y8ikXdAI56yvYyPEkrSCqpfqmiIfU8kBmDEj/fzmhdbDCIRAM39yOb4A9xPL65/nnObELEBNAvXH/E+mC2IWABRxduEiAwQV7wtiEgAScXbgDAGkBIvDWEEIC1eEiIUwJZ4KQgWoFQq7WFzduIH+75qp8pAP+OfuikWq/gsbJecI3YvNBwOdwKDxcX7/nEKfQTBdD76U5C8Taz07GEyC4DD3SffG5zfo2103OePiXqdAPEcdrjLxmg2mxk8Rmuo6/+5z0e8BjK/W6/Xp1mBzugy4DLgMuAykDQDXwE9xWv9nJ6ZAAAAAElFTkSuQmCC"
+                />
+              </div>
+              <div data-v-b110bfae="" class="grid-stack-fold">
+                <img
+                  data-v-b110bfae=""
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAHhlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAADYAAAAAQAAANgAAAABAAOgAQADAAAAAQABAACgAgAEAAAAAQAAADCgAwAEAAAAAQAAADAAAAAAVrtQ3wAAAAlwSFlzAAAhOAAAITgBRZYxYAAAAr1JREFUaAXtVj1oU1EU7ksqiUHy80AjmL8hQ0ucnB1iQbBDKf5RHEQwOEld7Kibm3WqbtKCnSo41MGKOogFt3Ry6JAhf6CgggmICTaJ3wc98hBM3315AcFz4XLuPe/c73znu/e9+yYmtKkCqoAqoAqoAqqAKqAKqAKqwL+owGAwsNjHyW1s4Nlsdrbf76+QfCAQWKzValvjKGQsBaTT6QWQXYf6h0jasqyfMFcbjcYG5362oJ9gxMpkMjdAfA3DSQc281yIx+MfW63WjsM/8tDXAqD8Esjz2MjO1jBuocfpw7O5WCz2vd1uv8fclxbwBQUgIH8PBO878HbD4fBpdvh2xc8Yxsp8VCtKecYBIQvHZgX2poDgzO+EQqFzlUrlM335fP5ot9t9iZhTjphH9Xp9EbED8XmxI+1AsVichJpP/iC/DfJnhDxJcUwfyG4LSa7hWmKIz4v1vANQNQRVN0Bk3pGYn8qLzWbzh8P3e5hKpQ5j8gx9VpwoahPFLaDIrvhMrKcdKBQKRzqdzgsneRB5mkwm5/9GnqT4jDGMFZLEIBYxxWdijQuAijY+hW+QZEYS4aJ6XCqVrpTLZX7vhzbGMJZrHIEzxCS2w+dqaHSEcrnc8V6v9xqqnRR0qPkAF9SSzE0s3oFlYN2WNcD6EAwGz1ar1U/iO8i6vgdAPgfyb5FwSkCR8C7I35G5qcV98Ar3Qg/rZDePAf+8bdvPv6G5wXNVAP5rpvFfQ/LZfVB++m7hTC+7STIsBkW8i0ajXxHDF5snwkaey4lEYgvH6suwtXzm6h2A8qsAPbEPtofzew3kHx4E7vY5sYiJ+D2uYS7mdLPeVQEChCPTRb+EC2hdfH5ZYhKbOUwwXRUQiUTmAHwdL9gUzvymSQKTWGJjJ6aZizlN1mqsKqAKqAKqgCqgCqgCqoAqoAr8fwr8AmGJEUQ0ch9GAAAAAElFTkSuQmCC"
+                  style="display: none"
+                /><!---->
+              </div>
+              <div data-v-b85663d2="" class="contact-history card-body" style="padding: 20px">
+                <div data-v-b85663d2="" class="aicc-widget-title lower-title">Registros de contacto</div>
+                <form
+                  data-v-ae9b9c91=""
+                  data-v-b85663d2=""
+                  class="el-form el-form--default el-form--label-right aicc-advance-search componentsaicc-advancedSearchindex componentsaicc-advancedSearchindex-ui sweet-form-item0786100549172724 aicc-advance-search componentsaicc-advancedSearchindex componentsaicc-advancedSearchindex-ui"
+                >
+                  <div data-v-ae9b9c91="">
+                    <div data-v-ae9b9c91="" class="basic-search-row">
+                      <div data-v-ae9b9c91="">
+                        <div data-v-ae9b9c91="" class="el-form-item asterisk-left el-form-item--label-right">
+                          <!--v-if-->
+                          <div class="el-form-item__content" style="margin-left: 0px">
+                            <!----><!----><!----><!---->
+                            <div data-v-ae9b9c91="" class="form-item-240-px">
+                              <div class="el-select el-tooltip__trigger el-tooltip__trigger">
+                                <div
+                                  class="select-trigger el-select__wrapper el-tooltip__trigger el-tooltip__trigger"
+                                  tabindex="-1"
+                                >
+                                  <!---->
+                                  <div class="el-select__selection">
+                                    <!---->
+                                    <div class="el-select__selected-item el-select__input-wrapper is-hidden">
+                                      <input
+                                        type="text"
+                                        name="mediaType"
+                                        class="el-select__input"
+                                        autocomplete="off"
+                                        readonly=""
+                                        role="combobox"
+                                        spellcheck="false"
+                                        tabindex="0"
+                                        aria-activedescendant=""
+                                        aria-controls="el-id-3673-164"
+                                        aria-expanded="false"
+                                        aria-autocomplete="list"
+                                        aria-haspopup="listbox"
+                                        style="width: 11px"
+                                        id="el-id-3673-179"
+                                      /><!---->
+                                    </div>
+                                    <div class="el-select__selected-item el-select__placeholder is-transparent">
+                                      <span>Tipo de medios</span>
+                                    </div>
+                                  </div>
+                                  <div class="el-select__suffix">
+                                    <i class="el-icon el-select__caret el-select__icon"
+                                      ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                                        <path
+                                          fill="currentColor"
+                                          d="M831.872 340.864 512 652.672 192.128 340.864a30.592 30.592 0 0 0-42.752 0 29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728 30.592 30.592 0 0 0-42.752 0z"
+                                        ></path></svg></i
+                                    ><!----><!---->
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <!----><!----><!----><!----><!----><!----><!---->
+                          </div>
+                        </div>
+                      </div>
+                      <div data-v-ae9b9c91="" class="basic-search-row-center">
+                        <div data-v-ae9b9c91="" class="el-form-item asterisk-left el-form-item--label-right">
+                          <!--v-if-->
+                          <div class="el-form-item__content" style="margin-left: 0px">
+                            <div data-v-ae9b9c91="" class="buttonBox--basic">
+                              <button data-v-ae9b9c91="" aria-disabled="false" type="button" class="el-button">
+                                <!--v-if--><span class=""
+                                  >Más
+                                  <i data-v-ae9b9c91="" class="el-icon el-icon el-icon--right"
+                                    ><svg
+                                      data-v-ae9b9c91=""
+                                      xmlns="http://www.w3.org/2000/svg"
+                                      viewBox="0 0 1024 1024"
+                                      style="display: none"
+                                    >
+                                      <path
+                                        fill="currentColor"
+                                        d="m488.832 344.32-339.84 356.672a32 32 0 0 0 0 44.16l.384.384a29.44 29.44 0 0 0 42.688 0l320-335.872 319.872 335.872a29.44 29.44 0 0 0 42.688 0l.384-.384a32 32 0 0 0 0-44.16L535.168 344.32a32 32 0 0 0-46.336 0"
+                                      ></path></svg
+                                    ><svg data-v-ae9b9c91="" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                                      <path
+                                        fill="currentColor"
+                                        d="M831.872 340.864 512 652.672 192.128 340.864a30.592 30.592 0 0 0-42.752 0 29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728 30.592 30.592 0 0 0-42.752 0z"
+                                      ></path></svg></i
+                                ></span>
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      data-v-ae9b9c91=""
+                      class="advanced-search--basic"
+                      style="
+                        padding-left: 20px;
+                        padding-right: 20px;
+                        margin-left: -20px;
+                        margin-right: -20px;
+                        display: none;
+                      "
+                    >
+                      <div data-v-ae9b9c91="" class="el-row" style="margin-left: -6px; margin-right: -6px">
+                        <div
+                          data-v-ae9b9c91=""
+                          class="el-col el-col-24 el-col-xs-24 el-col-sm-16 el-col-md-16 el-col-lg-16 el-col-xl-16 is-guttered"
+                          style="padding-right: 6px; padding-left: 6px"
+                        >
+                          <div data-v-ae9b9c91="" class="el-form-item asterisk-left el-form-item--label-right">
+                            <!--v-if-->
+                            <div class="el-form-item__content" style="margin-left: 0px">
+                              <!----><!---->
+                              <div class="el-select el-tooltip__trigger el-tooltip__trigger">
+                                <div
+                                  class="select-trigger el-select__wrapper is-filterable el-tooltip__trigger el-tooltip__trigger"
+                                  tabindex="-1"
+                                >
+                                  <!---->
+                                  <div class="el-select__selection">
+                                    <!---->
+                                    <div class="el-select__selected-item el-select__input-wrapper">
+                                      <input
+                                        type="text"
+                                        name="channelType"
+                                        class="el-select__input"
+                                        autocomplete="off"
+                                        role="combobox"
+                                        spellcheck="false"
+                                        tabindex="0"
+                                        aria-activedescendant=""
+                                        aria-controls="el-id-3673-175"
+                                        aria-expanded="false"
+                                        aria-autocomplete="list"
+                                        aria-haspopup="listbox"
+                                        id="el-id-3673-180"
+                                        style="width: 11px"
+                                      /><span aria-hidden="true" class="el-select__input-calculator"></span>
+                                    </div>
+                                    <div class="el-select__selected-item el-select__placeholder is-transparent">
+                                      <span>Tipo de canal</span>
+                                    </div>
+                                  </div>
+                                  <div class="el-select__suffix">
+                                    <i class="el-icon el-select__caret el-select__icon"
+                                      ><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+                                        <path
+                                          fill="currentColor"
+                                          d="M831.872 340.864 512 652.672 192.128 340.864a30.592 30.592 0 0 0-42.752 0 29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728 30.592 30.592 0 0 0-42.752 0z"
+                                        ></path></svg></i
+                                    ><!----><!---->
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div
+                          data-v-ae9b9c91=""
+                          class="el-col el-col-24 el-col-xs-24 el-col-sm-20 el-col-md-20 el-col-lg-20 el-col-xl-20 is-guttered"
+                          style="padding-right: 6px; padding-left: 6px"
+                        >
+                          <div data-v-ae9b9c91="" class="el-form-item asterisk-left el-form-item--label-right">
+                            <!--v-if-->
+                            <div class="el-form-item__content" style="margin-left: 0px">
+                              <!----><!---->
+                              <div
+                                class="el-date-editor el-date-editor--daterange el-input__wrapper el-range-editor el-tooltip__trigger el-tooltip__trigger"
+                                aria-controls="el-id-3673-177"
+                                aria-expanded="false"
+                                aria-haspopup="dialog"
+                              >
+                                <i class="el-icon el-input__icon el-range__icon"
+                                  ><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+                                    <path
+                                      fill="#1C1C1C"
+                                      fill-rule="nonzero"
+                                      d="M14 2.5h-2.375v-1a.5.5 0 1 0-1 0v1h-5v-1a.5.5 0 0 0-1 0v1H2a1 1 0 0 0-1 1V14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V3.5a1 1 0 0 0-1-1M14 14H2V8.25h12zm0-6.75H2V3.5h2.625v1a.5.5 0 0 0 1 0v-1h5v1a.5.5 0 1 0 1 0v-1H14z"
+                                    ></path></svg></i
+                                ><input
+                                  class="el-range-input"
+                                  name="d"
+                                  placeholder="Hora de inicio"
+                                  autocomplete="off"
+                                  value=""
+                                /><span class="el-range-separator">-</span
+                                ><input
+                                  class="el-range-input"
+                                  name="a"
+                                  placeholder="Hora de finalización"
+                                  autocomplete="off"
+                                  value=""
+                                /><i class="el-icon el-input__icon el-range__close-icon el-range__close-icon--hidden"
+                                  ><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">
+                                    <g fill="#1C1C1C" fill-rule="nonzero">
+                                      <path
+                                        d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1m0 13a6 6 0 1 1 6-6 6.007 6.007 0 0 1-6 6"
+                                      ></path>
+                                      <path
+                                        d="M11.354 4.65a.5.5 0 0 0-.708 0L8 7.293 5.354 4.65a.5.5 0 0 0-.708.707l2.647 2.646-2.647 2.647a.5.5 0 0 0 .708.707L8 8.707l2.646 2.647a.5.5 0 1 0 .708-.707L8.707 8l2.647-2.646a.5.5 0 0 0 0-.704"
+                                      ></path>
+                                    </g></svg
+                                ></i>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div data-v-ae9b9c91="" class="el-row" style="margin-left: -6px; margin-right: -6px">
+                        <div
+                          data-v-ae9b9c91=""
+                          class="el-col el-col-24 is-guttered"
+                          style="padding-right: 6px; padding-left: 6px"
+                        >
+                          <div data-v-ae9b9c91="" class="el-form-item asterisk-left el-form-item--label-right">
+                            <!--v-if-->
+                            <div class="el-form-item__content" style="margin-left: 0px">
+                              <div data-v-ae9b9c91="" class="buttonBox--basic">
+                                <button data-v-ae9b9c91="" aria-disabled="false" type="button" class="el-button">
+                                  <!--v-if--><span class="">Restablecer</span></button
+                                ><button
+                                  data-v-ae9b9c91=""
+                                  aria-disabled="false"
+                                  type="button"
+                                  class="el-button el-button--primary"
+                                >
+                                  <!--v-if--><span class="">Buscar</span>
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <!---->
+                    <div data-v-ae9b9c91="" style="clear: both"></div>
+                  </div>
+                </form>
+                <!----><!---->
+                <div
+                  data-v-b85663d2=""
+                  class="hlds-p-vertical--small hlds-is-relative"
+                  style="height: calc(100% - 78px); text-align: center"
+                >
+                  <div data-v-b85663d2="" class="no-data">No hay datos disponibles.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    data-v-8a964854=""
+    data-v-d85d8780=""
+    class="side-bar viewsccmessagingviewsworkbench-managementside-bar viewsccmessagingviewsworkbench-managementside-bar-ui"
+  >
+    <div data-v-8a964854="" class="img-btn active">
+      <img
+        data-v-8a964854=""
+        src="data:image/png;base64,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"
+        class="el-tooltip__trigger"
+      />
+    </div>
+    <div data-v-8a964854="" class="img-btn" style="display: none">
+      <img
+        data-v-8a964854=""
+        src="data:image/png;base64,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"
+        class="el-tooltip__trigger"
+      />
+    </div>
+    <div data-v-8a964854="" class="setting">
+      <div
+        data-v-d34df9bf=""
+        data-v-8a964854=""
+        class="aicc-svg componentsaicc-svgindex componentsaicc-svgindex-ui el-tooltip__trigger"
+        style="--aicc-svg-color: #9e9e9e; --aicc-svg-size: 1em"
+      >
+        <svg
+          data-v-8a964854=""
+          width="16px"
+          height="16px"
+          viewBox="0 0 16 16"
+          version="1.1"
+          xmlns="http://www.w3.org/2000/svg"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+        >
+          <g id="前台页面" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <g id="1.1-home（管理员）正常尺寸" transform="translate(-320.000000, -607.000000)">
+              <g id="编组-13" transform="translate(216.000000, 584.000000)">
+                <g id="编组" transform="translate(100.000000, 19.000000)">
+                  <rect id="矩形备份-154" x="0" y="0" width="24" height="24"></rect>
+                  <g id="ic16/setting" transform="translate(2.000000, 2.000000)" fill-rule="nonzero">
+                    <g>
+                      <rect id="矩形" x="0" y="0" width="20" height="20"></rect>
+                      <g id="设置（释义）" transform="translate(2.500000, 2.500000)" fill="currentColor">
+                        <path
+                          d="M7.5,0 C8.46273913,0 9.25600746,0.725590796 9.36277847,1.65974589 L9.375,1.87304063 L9.375,2.1950732 C9.56318213,2.26158604 9.74676826,2.33782831 9.92515397,2.4231956 L10.1516504,2.19669914 L10.3125,2.05313342 C11.0485459,1.46808453 12.1225415,1.51593977 12.8033009,2.19669914 C13.4840602,2.87745851 13.5319155,3.9514541 12.9468666,4.6875 L12.8049268,4.84672168 L12.5768044,5.07484603 C12.6621717,5.25323174 12.738414,5.43681787 12.8049268,5.625 L13.125,5.625 L13.3402541,5.63722153 C14.2744092,5.74399254 15,6.53726087 15,7.5 C15,8.46273913 14.2744092,9.25600746 13.3402541,9.36277847 L13.1269594,9.375 L12.8049268,9.375 C12.738414,9.56318213 12.6621717,9.74676826 12.5768044,9.92515397 L12.8033009,10.1516504 L12.9468666,10.3125 C13.5319155,11.0485459 13.4840602,12.1225415 12.8033009,12.8033009 C12.1225415,13.4840602 11.0485459,13.5319155 10.3125,12.9468666 L10.1532783,12.8049268 L9.92515397,12.5768044 C9.74676826,12.6621717 9.56318213,12.738414 9.375,12.8049268 L9.375,13.125 L9.36277847,13.3402541 C9.25600746,14.2744092 8.46273913,15 7.5,15 C6.53726087,15 5.74399254,14.2744092 5.63722153,13.3402541 L5.625,13.1269594 L5.625,12.8049268 C5.43681787,12.738414 5.25323174,12.6621717 5.07484603,12.5768044 L4.84834957,12.8033009 L4.6875,12.9468666 C3.9514541,13.5319155 2.87745851,13.4840602 2.19669914,12.8033009 C1.51593977,12.1225415 1.46808453,11.0485459 2.05313342,10.3125 L2.1950732,10.1532783 L2.4231956,9.92515397 C2.33782831,9.74676826 2.26158604,9.56318213 2.1950732,9.375 L1.875,9.375 L1.65974589,9.36277847 C0.725590796,9.25600746 0,8.46273913 0,7.5 C0,6.53726086 0.725590796,5.74399254 1.65974589,5.63722153 L1.87304063,5.625 L2.1950732,5.625 C2.26158604,5.43681787 2.33782831,5.25323174 2.4231956,5.07484603 L2.19669914,4.84834957 L2.05313342,4.6875 C1.46808453,3.9514541 1.51593977,2.87745851 2.19669914,2.19669914 C2.87745851,1.51593977 3.9514541,1.46808453 4.6875,2.05313342 L4.84672168,2.1950732 L5.07484603,2.4231956 C5.25323174,2.33782831 5.43681787,2.26158604 5.625,2.1950732 L5.625,1.875 L5.63722153,1.65974589 C5.74399254,0.725590796 6.53726087,0 7.5,0 Z M7.5,1.25 C7.22156442,1.25 6.98233621,1.43358845 6.90706755,1.64081233 L6.88521161,1.73060329 L6.875,1.875 L6.875,3.07904344 L6.0415576,3.37362306 L5.82558063,3.45650831 L5.61443485,3.55073447 L4.81648555,3.93259672 L4.01492752,3.12814259 L3.90970563,3.03167106 C3.66394823,2.83632986 3.30559254,2.85557269 3.08058262,3.08058262 C2.88369893,3.2774663 2.84435568,3.57644283 2.93766211,3.77619522 L2.98569942,3.85514151 L3.08058262,3.96446609 L3.93259845,4.81648193 L3.55073447,5.61443485 L3.45650831,5.82558063 L3.37362306,6.0415576 L3.07904344,6.875 L2.1950732,6.875 L1.94454683,6.87295307 L1.80169281,6.87913581 C1.489789,6.91478544 1.25,7.18178791 1.25,7.5 C1.25,7.77843558 1.43358845,8.01766379 1.64081233,8.09293245 L1.73060329,8.11478839 L1.875,8.125 L3.07904344,8.125 L3.37362306,8.9584424 L3.45650831,9.17441937 L3.55073447,9.38556515 L3.93259672,10.1835144 L3.12814259,10.9850725 L3.03167106,11.0902944 C2.83632986,11.3360518 2.85557269,11.6944075 3.08058262,11.9194174 C3.2774663,12.1163011 3.57644283,12.1556443 3.77619522,12.0623379 L3.85514151,12.0143006 L3.96446609,11.9194174 L4.81648193,11.0674015 L5.61443485,11.4492655 L5.82558063,11.5434917 L6.0415576,11.6263769 L6.875,11.9209566 L6.875,12.8049268 L6.87295307,13.0554532 L6.87913581,13.1983072 C6.91478544,13.510211 7.18178791,13.75 7.5,13.75 C7.77843558,13.75 8.01766379,13.5664115 8.09293245,13.3591877 L8.11478839,13.2693967 L8.125,13.125 L8.125,11.9209566 L8.9584424,11.6263769 L9.17441937,11.5434917 L9.38556515,11.4492655 L10.1835144,11.0674033 L10.9850725,11.8718574 L11.0902944,11.9683289 C11.3360518,12.1636701 11.6944075,12.1444273 11.9194174,11.9194174 C12.1163011,11.7225337 12.1556443,11.4235572 12.0623379,11.2238048 L12.0143006,11.1448585 L11.9194174,11.0355339 L11.0674015,10.1835181 L11.4492655,9.38556515 L11.5434917,9.17441937 L11.6263769,8.9584424 L11.9209566,8.125 L13.0554532,8.12704693 L13.1983072,8.12086419 C13.510211,8.08521456 13.75,7.81821209 13.75,7.5 C13.75,7.22156442 13.5664115,6.98233621 13.3591877,6.90706755 L13.2693967,6.88521161 L13.125,6.875 L11.9209566,6.875 L11.6263769,6.0415576 L11.5434917,5.82558063 L11.4492655,5.61443485 L11.0674033,4.81648555 L11.8718574,4.01492752 L11.9683289,3.90970563 C12.1636701,3.66394823 12.1444273,3.30559254 11.9194174,3.08058262 C11.7225337,2.88369893 11.4235572,2.84435568 11.2238048,2.93766211 L11.1448585,2.98569942 L11.0355339,3.08058262 L10.1835181,3.93259845 L9.38556515,3.55073447 L9.17441937,3.45650831 L8.9584424,3.37362306 L8.125,3.07904344 L8.12704693,1.94454683 L8.12086419,1.80169281 C8.08521456,1.489789 7.81821209,1.25 7.5,1.25 Z M7.5,5 C8.88071187,5 10,6.11928813 10,7.5 C10,8.88071187 8.88071187,10 7.5,10 C6.11928813,10 5,8.88071187 5,7.5 C5,6.11928813 6.11928813,5 7.5,5 Z M7.5,6.25 C6.80964406,6.25 6.25,6.80964406 6.25,7.5 C6.25,8.19035594 6.80964406,8.75 7.5,8.75 C8.19035594,8.75 8.75,8.19035594 8.75,7.5 C8.75,6.80964406 8.19035594,6.25 7.5,6.25 Z"
+                          id="形状结合"
+                        ></path>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div data-v-8a964854="" class="setting-guide"></div>
+  </div>
+  <!----><!----><!----><!----><!----><!---->
+</body>
