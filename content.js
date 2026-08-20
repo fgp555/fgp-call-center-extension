@@ -348,6 +348,141 @@ if (app) {
 }
 
 // ==============================
+// 📡 DETECCIÓN "FIBRA ÓPTICA" (claroterecomienda.com.pe)
+// ==============================
+
+(function fibraOpticaWatcher() {
+  const TARGET_HOST = "claroterecomienda.com.pe";
+  const TARGET_PATH = "consultaoferta";
+  const KEYWORD = "fibra optica";
+  const LOG = (...args) => console.log("[FGP-Fibra]", ...args);
+
+  // Si ni siquiera es el dominio correcto, no hacemos nada en absoluto
+  if (!location.hostname.includes(TARGET_HOST)) return;
+
+  LOG("content script cargado en:", location.href);
+
+  function isTargetPage() {
+    return location.pathname.toLowerCase().includes(TARGET_PATH);
+  }
+
+  let alreadyShown = false;
+  let modalEl = null;
+  let scanTimeout = null;
+
+  function normalize(text) {
+    return (text || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, ""); // quita tildes (Óptica -> optica)
+  }
+
+  function closeModal() {
+    if (modalEl) {
+      modalEl.remove();
+      modalEl = null;
+    }
+  }
+
+  function showFibraModal() {
+    if (modalEl) return; // ya está visible
+
+    const overlay = document.createElement("div");
+    overlay.id = "fgp-fibra-overlay";
+
+    overlay.innerHTML = `
+      <div id="fgp-fibra-modal" role="alertdialog" aria-live="assertive">
+        <div class="fgp-fibra-icon">📡</div>
+        <h2>¡Fibra Óptica detectada!</h2>
+        <p>Se encontró la palabra <strong>"Fibra Óptica"</strong> en la oferta consultada.</p>
+        <button id="fgp-fibra-close" type="button">Entendido</button>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+    modalEl = overlay;
+
+    overlay.querySelector("#fgp-fibra-close").addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+  }
+
+  function scanForFibra() {
+    if (!isTargetPage()) {
+      LOG("ruta actual no es consultaoferta, se omite escaneo:", location.pathname);
+      return;
+    }
+
+    if (!document.body) return;
+
+    const bodyText = normalize(document.body.innerText);
+    const found = bodyText.includes(KEYWORD);
+
+    LOG("escaneando... ¿encontrado?", found);
+
+    if (found && !alreadyShown) {
+      alreadyShown = true;
+      LOG("✅ 'Fibra Óptica' detectada, mostrando modal");
+      showFibraModal();
+    }
+
+    // Si la oferta cambia y ya no aparece la palabra, permite volver a detectar
+    if (!found && alreadyShown) {
+      alreadyShown = false;
+    }
+  }
+
+  function scheduleScan(delay = 300) {
+    clearTimeout(scanTimeout);
+    scanTimeout = setTimeout(scanForFibra, delay);
+  }
+
+  // Escaneo inicial (con delay porque la página carga resultados dinámicamente)
+  scheduleScan(1000);
+
+  // La página consulta ofertas vía AJAX/SPA, así que observamos cambios en el DOM.
+  // Observamos documentElement (no solo body) por si Angular reemplaza <app-root>.
+  function startObserver() {
+    if (!document.body) {
+      // El body aún no existe (script corriendo muy temprano); reintentamos
+      setTimeout(startObserver, 100);
+      return;
+    }
+
+    const fibraObserver = new MutationObserver(() => scheduleScan(300));
+
+    fibraObserver.observe(document.documentElement || document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
+
+    LOG("MutationObserver activo");
+  }
+
+  startObserver();
+
+  // Angular usa el History API para navegar sin recargar la página completa.
+  // Interceptamos pushState/replaceState + popstate para re-evaluar la ruta
+  // y volver a escanear cuando el usuario navega a /consultaoferta sin refrescar.
+  ["pushState", "replaceState"].forEach((fnName) => {
+    const original = history[fnName];
+    history[fnName] = function (...args) {
+      const result = original.apply(this, args);
+      LOG(`history.${fnName} ->`, location.pathname);
+      scheduleScan(400);
+      return result;
+    };
+  });
+
+  window.addEventListener("popstate", () => {
+    LOG("popstate ->", location.pathname);
+    scheduleScan(400);
+  });
+})();
+
+// ==============================
 // 📩 MESSAGES
 // ==============================
 

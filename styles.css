@@ -1,0 +1,75 @@
+/* ==============================
+   📡 MODAL: DETECCIÓN "FIBRA ÓPTICA"
+   ============================== */
+
+#fgp-fibra-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 2147483647; /* siempre encima */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fgp-fibra-fade-in 0.15s ease-out;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#fgp-fibra-modal {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 28px 32px;
+  max-width: 380px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  border-top: 6px solid #da291c; /* rojo Claro */
+  animation: fgp-fibra-pop 0.2s ease-out;
+}
+
+#fgp-fibra-modal .fgp-fibra-icon {
+  font-size: 42px;
+  margin-bottom: 8px;
+}
+
+#fgp-fibra-modal h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #1e1e1e;
+}
+
+#fgp-fibra-modal p {
+  margin: 0 0 20px;
+  font-size: 14px;
+  color: #4b4b4b;
+  line-height: 1.4;
+}
+
+#fgp-fibra-modal p strong {
+  color: #da291c;
+}
+
+#fgp-fibra-close {
+  background: #da291c;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+#fgp-fibra-close:hover {
+  background: #b7211a;
+}
+
+@keyframes fgp-fibra-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fgp-fibra-pop {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
