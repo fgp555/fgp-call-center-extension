@@ -368,3 +368,13 @@ DNI: ${data.DocumentId}
     return true;
   }
 });
+
+// ==============================
+// ⏱️ AUTO REFRESH PiP
+// ==============================
+
+// setInterval(() => {
+//   if (pipWindow && !pipWindow.closed) {
+//     renderPiP();
+//   }
+// }, 1000);
